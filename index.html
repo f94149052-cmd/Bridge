@@ -70,6 +70,18 @@
   .big-btn.green{background:linear-gradient(180deg,#3ecf6e,#1fae4e);box-shadow:0 6px 0 #157a36,0 14px 26px rgba(31,174,78,.35)}
   .big-btn.green:active{box-shadow:0 2px 0 #157a36}
   .big-btn:disabled{filter:grayscale(.6);opacity:.6}
+  .online-card{margin-top:18px;border-color:#bfe3c8;background:rgba(240,255,244,.95)}
+  .online-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+  .online-row input{flex:1;min-width:130px;padding:11px 14px;border-radius:14px;border:2px solid #cfe6d4;font-size:1rem;font-weight:700;color:#17324a;background:#fff;min-height:2.75rem;text-transform:uppercase}
+  .online-row input.name-in{text-transform:none}
+  .online-btn{flex:1;min-width:140px;padding:12px;border-radius:14px;background:#1fae4e;color:#fff;font-weight:900;font-size:1rem;box-shadow:0 4px 0 #157a36}
+  .online-btn.blue{background:#1b7fb8;box-shadow:0 4px 0 #12597f}
+  .online-btn:disabled{filter:grayscale(.6);opacity:.6}
+  .room-code{font-family:"Baloo 2",sans-serif;font-size:2.6rem;font-weight:800;letter-spacing:.35em;color:#12456e;text-align:center;margin:6px 0}
+  .lobby{margin-top:10px;display:grid;gap:7px}
+  .lobby .row{display:flex;align-items:center;gap:10px;background:#f2f9fd;border:2px solid #d7ecf7;border-radius:14px;padding:8px 14px;font-weight:700}
+  .lobby .row .st{margin-left:auto;color:#6d8aa3;font-size:.86rem}
+  .net-status{font-weight:800;color:#33536e;margin-top:10px;line-height:1.6}
   .foot-note{text-align:center;color:#6d8aa3;font-size:.82rem;margin-top:14px;line-height:1.6}
 
   /* ---------- handoff ---------- */
@@ -203,19 +215,36 @@
       <h1>蓋橋大師<span class="en">BRIDGE MASTER</span></h1>
       <p>大家用<b>同一種材料、同一種單價</b>蓋橋，比的不是誰買得起貴材料，
       而是誰的結構最有效率：<b>用最少材料，撐住最重的車！</b>
-      每人限時蓋橋，全部蓋完後重車連環壓橋考驗——小車、貨車、卡車、坦克一路加重。</p>
+      大家同一時間在各自手機限時蓋橋，全部蓋完後重車連環壓橋考驗——小車、貨車、卡車、坦克一路加重。</p>
+    </div>
+
+    <div class="card online-card" id="online-card">
+      <h2>🌐 多人連線（各自手機同時蓋）</h2>
+      <p style="margin:0;line-height:1.65;color:#33536e;font-weight:500">一人建立房間，把 <b>4 碼代碼</b> 告訴朋友；其他人輸入代碼加入（2–5 人，不用註冊）。房主開始後，大家<b>同一時間</b>在各自手機蓋橋，看不到別人的橋；時間到或全部完成後，一起觀看每座橋的重車測試。</p>
+      <div class="online-row">
+        <input class="name-in" id="net-name" maxlength="10" placeholder="你的名字" aria-label="你的名字">
+      </div>
+      <div class="online-row">
+        <button class="online-btn" id="btn-create-room">🏠 建立房間</button>
+        <input id="net-code" maxlength="4" placeholder="輸入代碼" aria-label="房間代碼">
+        <button class="online-btn blue" id="btn-join-room">🚪 加入房間</button>
+      </div>
+      <div id="net-lobby"></div>
+      <div class="net-status" id="net-status"></div>
+      <button class="big-btn green hidden" id="btn-net-start">🚀 全員到齊，開始同時蓋橋！</button>
+      <p class="foot-note" style="text-align:left">連線使用 PeerJS（WebRTC），需網路。連不上時可改用下方單機輪流／單人測試。</p>
     </div>
 
     <div class="setup-grid">
       <div class="card">
-        <h2>👥 參賽玩家（2–5 人）</h2>
+        <h2>👥 單機玩家（1 人測試 / 2–5 人輪流）</h2>
         <div class="seg" id="count-seg"></div>
         <div id="name-list"></div>
-        <h2 style="margin-top:18px">⏱️ 每人蓋橋限時</h2>
+        <h2 style="margin-top:18px">⏱️ 蓋橋限時</h2>
         <div class="seg" id="time-seg"></div>
-        <p class="foot-note" style="text-align:left;margin-top:8px">時間到自動鎖定該座橋，換下一位；全部人蓋完後一起接受重車考驗。</p>
+        <p class="foot-note" style="text-align:left;margin-top:8px">時間到自動鎖定；全部人蓋完後一起接受重車考驗。單人測試可選無限時。</p>
         <button class="big-btn" id="start-btn">🏗️ 開始蓋橋大賽</button>
-        <p class="foot-note">輪流用同一支手機傳著玩 · 4–5 人一局約 10–20 分鐘</p>
+        <p class="foot-note">也可以輪流用同一支手機傳著玩 · 1 人可單人測試 · 4–5 人一局約 10–20 分鐘</p>
       </div>
 
       <div class="card">
@@ -223,8 +252,8 @@
         <div class="ladder" id="ladder"></div>
         <h2 style="margin-top:18px">📜 玩法</h2>
         <ol class="rules">
-          <li><span class="num">1</span><span>輪流限時蓋橋：全部人用<b>同一種桿件，$200 / 公尺</b>，預算上限 <b>$12,000</b>（最多 60 公尺材料）。橋面上下空間都很大，高桁架、深桁架、拱橋、斜拉橋都可以試。</span></li>
-          <li><span class="num">2</span><span>時間到自動鎖定，換下一位。全部蓋完後，依序播放每座橋的連環重車測試：桿件受力變色綠→黃→紅，超過極限就斷裂垮橋！</span></li>
+          <li><span class="num">1</span><span>同時限時蓋橋：全部人用<b>同一種桿件，$200 / 公尺</b>，<b>無預算上限</b>，花費即時顯示、越少越好。橋面上下空間都很大，高桁架、深桁架、拱橋、斜拉橋都可以試。</span></li>
+          <li><span class="num">2</span><span>時間到自動鎖定。全部蓋完後，大家一起依序觀看每座橋的連環重車測試：桿件受力變色綠→黃→紅，超過極限就斷裂垮橋！</span></li>
           <li><span class="num">3</span><span><b>撐住最重者獲勝</b>；同重量比誰花費少。效率 = 撐住重量 ÷ 花費，看誰用最少材料做最堅固的橋。</span></li>
         </ol>
       </div>
@@ -259,7 +288,7 @@
       <div class="player-chip"><span class="dot" id="cur-dot"></span><span id="cur-name">玩家 1</span></div>
       <div class="timer-chip" id="timer-chip"><span class="t-lbl">剩餘<br>時間</span><span id="timer-text">2:00</span></div>
       <div class="budget-chip">
-        <div class="lbl" id="budget-lbl">材料花費 / 預算 $12,000</div>
+        <div class="lbl" id="budget-lbl">材料花費（無上限，越少越好）</div>
         <div class="amt" id="budget-amt">$0</div>
         <div class="budget-bar"><i id="budget-fill" style="width:0%"></i></div>
       </div>
@@ -360,6 +389,7 @@
   </div>
 </div>
 
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 "use strict";
 /* ================= constants =================
@@ -400,6 +430,8 @@ var previewOn=false, tipIdx=0;
 var test=null; /* {vi, x, phase, timer, speed, passed, analysis, collapse} */
 var particles=[], confetti=[];
 var soundOn=true, audioCtx=null;
+var net={role:null,peer:null,conns:{},hostConn:null,code:"",myId:null,myName:"",
+  roster:[],submitted:{},started:false,phase:"lobby"};
 
 function $(id){return document.getElementById(id)}
 function fmt$(n){return "$"+Math.round(n).toLocaleString("en-US")}
@@ -616,7 +648,7 @@ function bridgeChecks(){
     {ok:tri>=4,label:"三角形數量："+tri+" 個"+(tri>=4?"（夠穩定）":"（太少，結構會變形）")},
     {ok:midSup,label:midSup?"橋中央有支撐傳力":"橋中央沒有支撐，最容易垮"},
     {ok:dang===0,label:dang===0?"沒有懸空的桿件末端":"有 "+dang+" 個懸空末端（只連一根桿，浪費材料）"},
-    {ok:totalCost()<=BUDGET,label:"預算內：已用 "+fmt$(totalCost())+" / "+fmt$(BUDGET)}
+    {ok:true,label:"材料花費："+fmt$(totalCost())+"（無上限，越少越好）"}
   ];
 }
 function updateChecks(){
@@ -629,7 +661,7 @@ function updateChecks(){
   });
   var cost=totalCost(),amt=$("budget-amt");
   amt.textContent=fmt$(cost);
-  amt.className="amt"+(cost>BUDGET?" over":"");
+  amt.className="amt";
   $("budget-fill").style.width=Math.min(100,cost/BUDGET*100)+"%";
   $("used-len").textContent=totalLength().toFixed(1);
   $("used-cost").textContent=fmt$(cost);
@@ -690,10 +722,6 @@ function tryAddMember(a,b){
   });
   if(dup){toast("這兩個節點之間已經有桿件了。想加強，先連到旁邊的節點做三角形。",true);sfx.error();return false;}
   var cost=L*PRICE;
-  if(totalCost()+cost>BUDGET){
-    toast("預算不足！這根桿要 "+fmt$(cost)+"，只剩 "+fmt$(BUDGET-totalCost())+"。刪掉不受力的桿，把材料用在刀口上。",true);
-    sfx.error();return false;
-  }
   pushHistory();
   addMember(a.x,a.y,b.x,b.y);
   sfx.place();refreshBuild();
@@ -916,7 +944,7 @@ function drawGridAndNodes(t){
       var L=Math.hypot(hoverPt.x-selectedNode.x,hoverPt.y-selectedNode.y);
       var snap=nearestNode(hoverPt,0.62);
       var end=snap||hoverPt;
-      var ok=snap&&L<=MAXLEN&&totalCost()+L*PRICE<=BUDGET;
+      var ok=snap&&L<=MAXLEN;
       ctx.strokeStyle=ok?"rgba(31,174,78,.9)":"rgba(231,76,60,.75)";
       ctx.lineWidth=7;ctx.lineCap="round";ctx.setLineDash(snap?[]:[8,7]);
       ctx.beginPath();ctx.moveTo(X(selectedNode.x),Y(selectedNode.y));ctx.lineTo(X(end.x),Y(end.y));ctx.stroke();
@@ -1143,7 +1171,7 @@ function setTestUI(on){
   $("pips").classList.toggle("hidden",!on);
   $("legend").classList.toggle("hidden",!on&&!previewOn);
   $("timer-chip").classList.toggle("hidden",on);
-  $("budget-lbl").textContent=on?"這座橋的材料花費":"材料花費 / 預算 "+fmt$(BUDGET);
+  $("budget-lbl").textContent=on?"這座橋的材料花費":"材料花費（無上限，越少越好）";
   $("build-tip").textContent=on
     ?"桿件顏色代表受力程度：綠色安全、黃色吃力、紅色快斷了。注意看哪根桿先變紅！"
     :"點一個格點，再點另一個格點，就能連上一根桿件。橋面（中間那一排）要從左岸連到右岸，車才開得過去！上下空間都可以用。";
@@ -1191,6 +1219,7 @@ function startTestForPlayer(i){
 }
 /* lock current player's bridge (early finish or time up), move on */
 function lockBridge(auto){
+  if(net.started){lockBridgeOnline(auto);return;}
   var p=players[curPlayer];
   p.bridge=JSON.parse(JSON.stringify(members));
   p.cost=totalCost();
@@ -1389,8 +1418,9 @@ function finishTest(successAll){
   var done=players.filter(function(pl){return pl.result});
   var sorted=done.slice().sort(rankCompare);
   $("res-rank").textContent="第 "+(sorted.indexOf(p)+1)+" / "+done.length;
-  $("res-next").textContent=curPlayer+1<players.length
-    ?"➡️ 測試 "+players[curPlayer+1].name+" 的橋":"🏆 看最終排行榜";
+  $("res-next").textContent=net.started&&net.role!=="host"?"⏳ 等待房主繼續"
+    :(curPlayer+1<players.length?"➡️ 測試 "+players[curPlayer+1].name+" 的橋":"🏆 看最終排行榜");
+  $("res-next").disabled=!!(net.started&&net.role!=="host");
   $("result-back").classList.remove("hidden");
 }
 function rankCompare(a,b){
@@ -1423,10 +1453,10 @@ function showHandoff(note){
   $("ho-avatar").textContent=PLAYER_FACES[curPlayer];
   $("ho-title").textContent="輪到 "+p.name+" 蓋橋！";
   $("ho-sub").textContent=(note?note+" ":"")+
-    "把手機交給 "+p.name+"。限時 "+timeLimitMin+" 分鐘，同一種材料 $200/公尺、預算 "+fmt$(BUDGET)+
+    "把手機交給 "+p.name+"。"+(timeLimitMin>0?"限時 "+timeLimitMin+" 分鐘":"無限時")+"，同一種材料 $200/公尺、無預算上限"+
     "，蓋一座又省錢又堅固的橋！時間到自動鎖定。";
   $("ho-standings").innerHTML=standingsHTML();
-  $("ho-btn").textContent="🏗️ "+p.name+" 開始蓋橋（"+timeLimitMin+" 分鐘）";
+  $("ho-btn").textContent="🏗️ "+p.name+" 開始蓋橋（"+(timeLimitMin>0?timeLimitMin+" 分鐘":"無限時")+"）";
   $("ho-btn").onclick=function(){sfx.click();startBuild();};
   showScreen("screen-handoff");
 }
@@ -1436,15 +1466,22 @@ function showTestIntro(auto){
   $("ho-avatar").style.background="#17324a";
   $("ho-avatar").textContent="🚛";
   $("ho-title").textContent="全部鎖定！開始考驗";
-  $("ho-sub").textContent=(auto?"⏰ 時間到，"+last.name+" 的橋已自動鎖定。":"🔒 "+last.name+" 的橋已鎖定。")+
-    "所有人的橋都蓋好了，現在依序播放每座橋的連環重車測試：小車 1 噸一路加重到超重運輸車 15 噸，撐最重者獲勝！";
+  $("ho-sub").textContent=(net.started?"🔒 所有人的橋都已鎖定。"
+    :(auto?"⏰ 時間到，"+last.name+" 的橋已自動鎖定。":"🔒 "+last.name+" 的橋已鎖定。"))+
+    "現在依序播放每座橋的連環重車測試：小車 1 噸一路加重到超重運輸車 15 噸，撐最重者獲勝！"+
+    (net.started&&net.role!=="host"?" 等房主開始測試…":"");
   $("ho-standings").innerHTML=standingsHTML();
-  $("ho-btn").textContent="🚛 開始連環重車測試";
-  $("ho-btn").onclick=function(){sfx.click();startTestForPlayer(0);};
+  $("ho-btn").textContent=net.started&&net.role!=="host"?"⏳ 等待房主開始測試":"🚛 開始連環重車測試";
+  $("ho-btn").disabled=!!(net.started&&net.role!=="host");
+  $("ho-btn").onclick=function(){
+    sfx.click();
+    if(net.started&&net.role==="host")netBroadcast({t:"startTest",at:Date.now()+800});
+    setTimeout(function(){startTestForPlayer(0);},net.started?800:0);
+  };
   showScreen("screen-handoff");
   sfx.fanfare();
 }
-function startBuild(){
+function startBuild(deadlineEpoch){
   members=[];undoStack=[];selectedNode=null;previewOn=false;test=null;lockConfirm=false;
   tool="add";syncToolUI();
   $("btn-preview").textContent="🔍 受力預覽";
@@ -1454,10 +1491,13 @@ function startBuild(){
   mode="build";setTestUI(false);
   showScreen("screen-game");
   resizeCanvas();refreshBuild();updateHint(true);
-  buildDeadline=performance.now()+timeLimitMin*60000;
+  buildDeadline=timeLimitMin>0
+    ?performance.now()+Math.max(0,(deadlineEpoch||(Date.now()+timeLimitMin*60000))-Date.now())
+    :Infinity;
   lastTickSec=-1;
   updateTimer(true);
-  toast("⏱️ "+players[curPlayer].name+" 開始！限時 "+timeLimitMin+" 分鐘，先連通橋面，再加結構。");
+  toast(timeLimitMin>0?("⏱️ "+players[curPlayer].name+" 開始！限時 "+timeLimitMin+" 分鐘，先連通橋面，再加結構。")
+    :("🏗️ "+players[curPlayer].name+" 開始！無限時，慢慢蓋，蓋好按鎖定。"));
 }
 function showFinal(){
   mode="final";
@@ -1500,6 +1540,7 @@ function showFinal(){
       (p.result.successAll?"全通關 🎉":"倒在 "+p.result.failedAt+" 噸")+"</div></td><td>"+
       fmt$(p.result.cost)+"</td><td><b>"+p.result.eff.toFixed(2)+"</b></td></tr>";
   }).join("");
+  $("btn-again").textContent=net.started&&net.role!=="host"?"⏳ 等房主再來一局":"🔄 同玩家再來一局";
   showScreen("screen-final");
   sfx.fanfare();
 }
@@ -1511,6 +1552,7 @@ function fmtTime(sec){
 }
 function updateTimer(force){
   if(mode!=="build")return;
+  if(buildDeadline===Infinity){$("timer-text").textContent="∞";$("timer-chip").classList.remove("warn");return;}
   var remain=(buildDeadline-performance.now())/1000;
   var chip=$("timer-chip");
   $("timer-text").textContent=fmtTime(remain);
@@ -1530,16 +1572,16 @@ function updateTimer(force){
 /* ================= setup ================= */
 function buildSetup(){
   var seg=$("count-seg");seg.innerHTML="";
-  [2,3,4,5].forEach(function(n){
+  [1,2,3,4,5].forEach(function(n){
     var b=document.createElement("button");
-    b.textContent=n+" 人";b.className=n===playerCount?"on":"";
+    b.textContent=n===1?"1 人測試":n+" 人";b.className=n===playerCount?"on":"";
     b.onclick=function(){playerCount=n;sfx.click();buildSetup();};
     seg.appendChild(b);
   });
   var tseg=$("time-seg");tseg.innerHTML="";
-  [1,2,3,5].forEach(function(n){
+  [1,2,3,5,0].forEach(function(n){
     var b=document.createElement("button");
-    b.textContent=n+" 分鐘";b.className=n===timeLimitMin?"on":"";
+    b.textContent=n===0?"無限時":n+" 分鐘";b.className=n===timeLimitMin?"on":"";
     b.onclick=function(){timeLimitMin=n;sfx.click();buildSetup();};
     tseg.appendChild(b);
   });
@@ -1568,13 +1610,21 @@ $("start-btn").onclick=function(){
 };
 $("res-next").onclick=function(){
   $("result-back").classList.add("hidden");sfx.click();
-  if(curPlayer+1<players.length)startTestForPlayer(curPlayer+1);else showFinal();
+  if(net.started&&net.role==="host")
+    netBroadcast({t:"nextTest",index:curPlayer+1<players.length?curPlayer+1:-1,at:Date.now()+600});
+  setTimeout(function(){
+    if(curPlayer+1<players.length)startTestForPlayer(curPlayer+1);else showFinal();
+  },net.started?600:0);
 };
 $("btn-again").onclick=function(){
+  if(net.started){
+    if(net.role!=="host"){toast("等房主開始下一局…",true);return;}
+    netStartGame();return;
+  }
   players.forEach(function(p){p.bridge=null;p.cost=0;p.result=null});
   curPlayer=0;gamePhase="build";sfx.click();showHandoff();
 };
-$("btn-reset").onclick=function(){mode="setup";sfx.click();showScreen("screen-setup");};
+$("btn-reset").onclick=function(){if(net.peer){location.reload();return;}mode="setup";sfx.click();showScreen("screen-setup");};
 
 /* ================= build controls ================= */
 function syncToolUI(){
@@ -1746,6 +1796,253 @@ function frame(now){
   }
   drawParticles();
 }
+
+/* ================= online multiplayer (PeerJS) ================= */
+function netStatus(msg){$("net-status").textContent=msg;}
+function netCodeGen(){
+  var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",c="";
+  for(var i=0;i<4;i++)c+=chars[Math.floor(Math.random()*chars.length)];
+  return c;
+}
+function netMyName(){
+  var n=$("net-name").value.trim();
+  return n||"玩家";
+}
+function netRenderLobby(){
+  var el=$("net-lobby");
+  if(!net.code){el.innerHTML="";return;}
+  var html='<div class="room-code">'+esc(net.code)+'</div>'+
+    '<p class="foot-note" style="margin:0">把這組代碼告訴朋友，請他們在上方輸入代碼加入（2–5 人）</p><div class="lobby">';
+  net.roster.forEach(function(r,i){
+    html+='<div class="row"><span class="dot" style="background:'+PLAYER_COLORS[i]+'"></span>'+
+      PLAYER_FACES[i]+" "+esc(r.name)+
+      '<span class="st">'+(r.id==="host"?"房主":"")+(r.id===net.myId?"（你）":"")+"</span></div>";
+  });
+  html+="</div>";
+  el.innerHTML=html;
+  var btn=$("btn-net-start");
+  if(net.role==="host"){
+    btn.classList.remove("hidden");
+    btn.disabled=net.roster.length<2;
+    btn.textContent=net.roster.length<2?"⏳ 等待朋友加入（至少 2 人）"
+      :"🚀 "+net.roster.length+" 人到齊，開始同時蓋橋！（限時 "+(timeLimitMin||"無限")+(timeLimitMin?" 分鐘":"")+"）";
+  }else btn.classList.add("hidden");
+}
+function netBroadcast(msg){
+  Object.keys(net.conns).forEach(function(id){
+    var c=net.conns[id];
+    if(c&&c.open)c.send(msg);
+  });
+}
+function netSendHost(msg){
+  if(net.role==="host")netHostReceive(net.myId,msg);
+  else if(net.hostConn&&net.hostConn.open)net.hostConn.send(msg);
+}
+function netFail(msg){
+  netStatus("⚠️ "+msg+" 可改用下方單機輪流／單人測試。");
+  $("btn-create-room").disabled=false;$("btn-join-room").disabled=false;
+}
+function netCreateRoom(){
+  if(typeof Peer==="undefined"){netFail("連線元件載入失敗（需要網路）。");return;}
+  net.myName=netMyName();net.role="host";net.myId="host";
+  net.code=netCodeGen();
+  $("btn-create-room").disabled=true;$("btn-join-room").disabled=true;
+  netStatus("建立房間中…");
+  net.peer=new Peer("bridge-master-"+net.code.toLowerCase());
+  net.peer.on("open",function(){
+    net.roster=[{id:"host",name:net.myName}];
+    netStatus("房間已建立，等待朋友加入…");
+    netRenderLobby();
+  });
+  net.peer.on("connection",function(conn){
+    conn.on("open",function(){});
+    conn.on("data",function(msg){netHostReceive(conn.peer,msg,conn);});
+    conn.on("close",function(){netHostDisconnect(conn.peer);});
+    conn.on("error",function(){netHostDisconnect(conn.peer);});
+  });
+  net.peer.on("error",function(err){
+    if(err&&err.type==="unavailable-id"){net.code=netCodeGen();
+      try{net.peer.destroy();}catch(e){}
+      netCreateRoomRetry();return;}
+    netFail("連線錯誤："+(err&&err.type||"未知"));
+  });
+}
+function netCreateRoomRetry(){
+  net.peer=new Peer("bridge-master-"+net.code.toLowerCase());
+  net.peer.on("open",function(){
+    net.roster=[{id:"host",name:net.myName}];
+    netStatus("房間已建立，等待朋友加入…");netRenderLobby();
+  });
+  net.peer.on("connection",function(conn){
+    conn.on("data",function(msg){netHostReceive(conn.peer,msg,conn);});
+    conn.on("close",function(){netHostDisconnect(conn.peer);});
+  });
+  net.peer.on("error",function(err){netFail("連線錯誤："+(err&&err.type||"未知"));});
+}
+function netJoinRoom(){
+  if(typeof Peer==="undefined"){netFail("連線元件載入失敗（需要網路）。");return;}
+  var code=$("net-code").value.trim().toUpperCase();
+  if(code.length!==4){netStatus("⚠️ 請輸入 4 碼房間代碼。");return;}
+  net.myName=netMyName();net.role="guest";net.code=code;
+  $("btn-create-room").disabled=true;$("btn-join-room").disabled=true;
+  netStatus("連線到房間 "+code+" 中…");
+  net.peer=new Peer();
+  net.peer.on("open",function(myPeerId){
+    net.myId=myPeerId;
+    var conn=net.peer.connect("bridge-master-"+code.toLowerCase(),{reliable:true});
+    net.hostConn=conn;
+    var joined=false;
+    conn.on("open",function(){conn.send({t:"join",name:net.myName});});
+    conn.on("data",function(msg){joined=true;netGuestReceive(msg);});
+    conn.on("close",function(){if(!net.started)netFail("與房主的連線已中斷。");});
+    conn.on("error",function(){netFail("連不上房間，請確認代碼正確、房主還在等待畫面。");});
+    setTimeout(function(){
+      if(!joined&&!net.started)netFail("連不上房間，請確認代碼正確、房主還在等待畫面。");
+    },12000);
+  });
+  net.peer.on("error",function(err){
+    if(err&&err.type==="peer-unavailable")netFail("找不到這個房間代碼，請確認代碼。");
+    else netFail("連線錯誤："+(err&&err.type||"未知"));
+  });
+}
+function netHostReceive(fromId,msg,conn){
+  if(!msg||!msg.t)return;
+  if(msg.t==="join"){
+    if(net.started){if(conn&&conn.open)conn.send({t:"full",why:"遊戲已經開始"});return;}
+    if(net.roster.length>=5){if(conn&&conn.open)conn.send({t:"full",why:"房間已滿（最多 5 人）"});return;}
+    if(!net.roster.some(function(r){return r.id===fromId})){
+      net.roster.push({id:fromId,name:String(msg.name||"玩家").slice(0,10)});
+      if(conn)net.conns[fromId]=conn;
+    }
+    netBroadcast({t:"roster",code:net.code,roster:net.roster});
+    netStatus("已有 "+net.roster.length+" 人加入。");
+    netRenderLobby();
+  }else if(msg.t==="submit"){
+    net.submitted[fromId]={bridge:msg.bridge||[],cost:msg.cost||0};
+    netBroadcast({t:"status",finished:Object.keys(net.submitted)});
+    netUpdateWaiting();
+    netCheckAllSubmitted();
+  }
+}
+function netHostDisconnect(id){
+  if(net.role!=="host")return;
+  delete net.conns[id];
+  if(!net.started){
+    net.roster=net.roster.filter(function(r){return r.id!==id});
+    netBroadcast({t:"roster",code:net.code,roster:net.roster});
+    netRenderLobby();
+  }else if(net.phase==="build"&&!net.submitted[id]){
+    /* disconnected player counts as empty bridge so game can proceed */
+    net.submitted[id]={bridge:[],cost:0};
+    netBroadcast({t:"status",finished:Object.keys(net.submitted)});
+    netUpdateWaiting();netCheckAllSubmitted();
+  }
+}
+function netGuestReceive(msg){
+  if(!msg||!msg.t)return;
+  if(msg.t==="roster"){
+    net.roster=msg.roster;net.code=msg.code;
+    netStatus("已加入房間，等待房主開始…（"+net.roster.length+" 人）");
+    netRenderLobby();
+  }else if(msg.t==="full"){
+    netFail(msg.why||"無法加入房間。");
+  }else if(msg.t==="start"){
+    netBeginBuild(msg);
+  }else if(msg.t==="status"){
+    net.finishedIds=msg.finished||[];
+    netUpdateWaiting();
+  }else if(msg.t==="bridges"){
+    netBeginTests(msg.players);
+  }else if(msg.t==="startTest"){
+    setTimeout(function(){startTestForPlayer(0);},Math.max(0,(msg.at||Date.now())-Date.now()));
+  }else if(msg.t==="nextTest"){
+    $("result-back").classList.add("hidden");
+    setTimeout(function(){
+      if(msg.index>=0)startTestForPlayer(msg.index);else showFinal();
+    },Math.max(0,(msg.at||Date.now())-Date.now()));
+  }
+}
+function netStartGame(){
+  if(net.role!=="host"||net.roster.length<2)return;
+  var msg={t:"start",roster:net.roster,timeMin:timeLimitMin,
+    deadline:timeLimitMin>0?Date.now()+timeLimitMin*60000:0};
+  netBroadcast(msg);
+  netBeginBuild(msg);
+}
+function netBeginBuild(msg){
+  net.started=true;net.phase="build";net.submitted={};net.finishedIds=[];
+  net.roster=msg.roster;timeLimitMin=msg.timeMin;
+  players=net.roster.map(function(r){
+    return{name:r.name,id:r.id,bridge:null,cost:0,result:null};
+  });
+  curPlayer=players.findIndex(function(p){return p.id===net.myId});
+  if(curPlayer<0)curPlayer=0;
+  gamePhase="build";
+  sfx.click();
+  startBuild(msg.deadline||0);
+  toast("🌐 多人連線開始！大家同一時間蓋橋，蓋好按鎖定。");
+}
+function lockBridgeOnline(auto){
+  var p=players[curPlayer];
+  p.bridge=JSON.parse(JSON.stringify(members));
+  p.cost=totalCost();
+  selectedNode=null;dragStart=null;hoverPt=null;
+  if(auto)sfx.error();else sfx.pass();
+  net.finishedIds=net.finishedIds||[];
+  if(net.finishedIds.indexOf(net.myId)<0)net.finishedIds.push(net.myId);
+  netSendHost({t:"submit",bridge:p.bridge,cost:p.cost});
+  mode="handoff";net.phase="waiting";
+  showOnlineWaiting(auto);
+}
+function showOnlineWaiting(auto){
+  $("ho-avatar").style.background=PLAYER_COLORS[curPlayer];
+  $("ho-avatar").textContent="🔒";
+  $("ho-title").textContent="你的橋已鎖定！";
+  $("ho-sub").textContent=(auto?"⏰ 時間到，自動鎖定。":"")+
+    "等待其他玩家完成…全部鎖定後，大家一起觀看重車測試。";
+  $("ho-btn").textContent="⏳ 等待其他玩家…";
+  $("ho-btn").disabled=true;
+  $("ho-btn").onclick=null;
+  netUpdateWaiting();
+  showScreen("screen-handoff");
+}
+function netUpdateWaiting(){
+  if(net.phase!=="waiting"&&net.phase!=="build")return;
+  var finished=net.role==="host"?Object.keys(net.submitted):(net.finishedIds||[]);
+  $("ho-standings").innerHTML=players.map(function(p,i){
+    var done=finished.indexOf(p.id)>=0||p.bridge;
+    return '<div class="row"><span class="dot" style="background:'+PLAYER_COLORS[i]+'"></span>'+
+      esc(p.name)+'<span class="res">'+(done?"✅ 已鎖定":"🏗️ 蓋橋中…")+"</span></div>";
+  }).join("");
+}
+function netCheckAllSubmitted(){
+  if(net.role!=="host"||net.phase==="test")return;
+  var all=net.roster.every(function(r){return net.submitted[r.id]});
+  if(!all)return;
+  net.phase="test";
+  var data=net.roster.map(function(r){
+    var sub=net.submitted[r.id]||{bridge:[],cost:0};
+    return{name:r.name,id:r.id,bridge:sub.bridge,cost:sub.cost};
+  });
+  netBroadcast({t:"bridges",players:data});
+  netBeginTests(data);
+}
+function netBeginTests(data){
+  net.phase="test";gamePhase="test";
+  players=data.map(function(d){
+    return{name:d.name,id:d.id,bridge:d.bridge,cost:d.cost,result:null};
+  });
+  curPlayer=0;
+  showTestIntro(false);
+}
+$("btn-create-room").onclick=function(){sfx.click();netCreateRoom();};
+$("btn-join-room").onclick=function(){sfx.click();netJoinRoom();};
+$("btn-net-start").onclick=function(){sfx.click();netStartGame();};
+/* host changing time in setup updates lobby button label */
+document.querySelectorAll("#time-seg button").forEach(function(){});
+var _buildSetup=buildSetup;
+buildSetup=function(){_buildSetup();if(net.code)netRenderLobby();};
+
 buildSetup();
 resizeCanvas();
 requestAnimationFrame(frame);
