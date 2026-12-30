@@ -1,0 +1,1754 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>蓋橋大師 Bridge Master</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    background:linear-gradient(180deg,#bfe6f7 0%,#e8f6fd 34%,#fdf3df 100%);
+    color:#17324a;min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font-family:inherit;cursor:pointer;border:none;min-height:2.5rem}
+  input{font-family:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:14px 14px 28px}
+  .hidden{display:none!important}
+
+  /* ---------- setup ---------- */
+  .hero{text-align:center;padding:10px 4px 2px}
+  .hero .badge{display:inline-block;background:#17324a;color:#ffd94d;font-weight:900;font-size:.8rem;
+    padding:5px 14px;border-radius:999px;letter-spacing:.14em}
+  .hero h1{font-family:"Baloo 2","Noto Sans TC",sans-serif;font-size:clamp(2.3rem,8vw,3.6rem);
+    margin:.18em 0 0;line-height:1.05;color:#12456e;text-shadow:0 3px 0 #fff,0 6px 14px rgba(18,69,110,.18)}
+  .hero h1 .en{display:block;font-size:.42em;letter-spacing:.32em;color:#e2703a;text-shadow:none;margin-top:.25em}
+  .hero p{margin:.7em auto 0;max-width:34em;font-size:1.02rem;line-height:1.65;color:#33536e;font-weight:500}
+  .hero p b{color:#c7511f}
+  .card{background:rgba(255,255,255,.92);border:2px solid #d7ecf7;border-radius:22px;
+    box-shadow:0 10px 28px rgba(23,50,74,.12);padding:18px}
+  .setup-grid{display:grid;gap:16px;margin-top:18px}
+  @media(min-width:880px){.setup-grid{grid-template-columns:1.05fr .95fr;align-items:start}}
+  .card h2{margin:0 0 12px;font-size:1.12rem;color:#12456e;display:flex;align-items:center;gap:8px}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg button{flex:1;min-width:52px;padding:10px 6px;border-radius:14px;background:#eef6fb;color:#33536e;
+    font-weight:900;font-size:1.05rem;border:2px solid #d7ecf7;transition:all .15s}
+  .seg button.on{background:#1b7fb8;color:#fff;border-color:#1b7fb8;box-shadow:0 4px 0 #12597f}
+  .name-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .dot{width:26px;height:26px;border-radius:50%;flex:none;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  .name-row input{flex:1;min-width:0;padding:11px 14px;border-radius:14px;border:2px solid #d7ecf7;
+    font-size:1rem;font-weight:700;color:#17324a;background:#fbfdff;min-height:2.75rem}
+  .name-row input:focus{outline:none;border-color:#1b7fb8}
+  .ladder{display:flex;align-items:flex-end;gap:6px;margin:6px 0 2px}
+  .ladder .step{flex:1;text-align:center;background:linear-gradient(180deg,#fff7e0,#ffe9b8);
+    border:2px solid #f3d488;border-radius:14px;padding:8px 2px 7px}
+  .ladder .step .ico{font-size:1.35rem;line-height:1}
+  .ladder .step .w{font-family:"Baloo 2",sans-serif;font-weight:800;color:#b45a12;font-size:1.02rem}
+  .ladder .step .n{font-size:.72rem;font-weight:700;color:#8a6a2f}
+  .rules{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+  .rules li{display:flex;gap:10px;line-height:1.55;font-weight:500;color:#33536e}
+  .rules .num{flex:none;width:26px;height:26px;border-radius:50%;background:#e2703a;color:#fff;
+    font-weight:900;display:grid;place-items:center;font-size:.9rem;margin-top:1px}
+  .teach{display:grid;gap:10px;margin-top:16px}
+  @media(min-width:880px){.teach{grid-template-columns:repeat(4,1fr)}}
+  @media(min-width:560px) and (max-width:879px){.teach{grid-template-columns:1fr 1fr}}
+  .teach .t{background:rgba(255,255,255,.85);border:2px solid #d7ecf7;border-radius:18px;padding:14px}
+  .teach .t .ico{font-size:1.6rem}
+  .teach .t h3{margin:6px 0 4px;font-size:1rem;color:#12456e}
+  .teach .t p{margin:0;font-size:.88rem;line-height:1.6;color:#4a6a84}
+  .big-btn{display:block;width:100%;padding:16px;border-radius:18px;background:linear-gradient(180deg,#ffb03a,#f07f1e);
+    color:#fff;font-size:1.25rem;font-weight:900;letter-spacing:.06em;box-shadow:0 6px 0 #c25e0d,0 14px 26px rgba(240,127,30,.35);
+    transition:transform .1s;margin-top:18px}
+  .big-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c25e0d}
+  .big-btn.green{background:linear-gradient(180deg,#3ecf6e,#1fae4e);box-shadow:0 6px 0 #157a36,0 14px 26px rgba(31,174,78,.35)}
+  .big-btn.green:active{box-shadow:0 2px 0 #157a36}
+  .big-btn:disabled{filter:grayscale(.6);opacity:.6}
+  .foot-note{text-align:center;color:#6d8aa3;font-size:.82rem;margin-top:14px;line-height:1.6}
+
+  /* ---------- handoff ---------- */
+  .handoff{text-align:center;padding:34px 18px}
+  .handoff .avatar{width:92px;height:92px;border-radius:50%;margin:0 auto;display:grid;place-items:center;
+    font-size:2.6rem;border:5px solid #fff;box-shadow:0 10px 24px rgba(23,50,74,.25)}
+  .handoff h2{font-size:1.9rem;margin:16px 0 6px;color:#12456e}
+  .handoff p{color:#4a6a84;line-height:1.65;margin:0 auto;max-width:26em}
+  .standings{max-width:420px;margin:20px auto 0;text-align:left;display:grid;gap:8px}
+  .standings .row{display:flex;align-items:center;gap:10px;background:#f2f9fd;border:2px solid #d7ecf7;
+    border-radius:14px;padding:9px 14px;font-weight:700}
+  .standings .row .res{margin-left:auto;font-family:"Baloo 2",sans-serif;color:#b45a12}
+
+  /* ---------- game ---------- */
+  .game-grid{display:grid;gap:14px}
+  @media(min-width:960px){.game-grid{grid-template-columns:minmax(0,1fr) 320px;align-items:start}}
+  .topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .player-chip{display:flex;align-items:center;gap:9px;background:#17324a;color:#fff;border-radius:999px;
+    padding:7px 16px 7px 8px;font-weight:900;font-size:1.02rem}
+  .player-chip .dot{width:24px;height:24px}
+  .budget-chip{margin-left:auto;background:rgba(255,255,255,.92);border:2px solid #d7ecf7;border-radius:16px;
+    padding:7px 14px;min-width:196px}
+  .budget-chip .amt{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.12rem;color:#157a36;line-height:1.15}
+  .budget-chip .amt.over{color:#d33}
+  .budget-chip .lbl{font-size:.72rem;font-weight:700;color:#6d8aa3}
+  .budget-bar{height:8px;background:#e3f0f7;border-radius:99px;overflow:hidden;margin-top:4px}
+  .budget-bar i{display:block;height:100%;background:linear-gradient(90deg,#3ecf6e,#ffb03a);border-radius:99px;transition:width .25s}
+  .timer-chip{display:flex;align-items:center;gap:8px;background:#17324a;color:#fff;border-radius:16px;
+    padding:6px 18px;font-family:"Baloo 2","Noto Sans TC",sans-serif;font-weight:800;font-size:1.55rem;
+    line-height:1.15;box-shadow:0 6px 16px rgba(23,50,74,.3)}
+  .timer-chip .t-lbl{font-family:"Noto Sans TC",sans-serif;font-size:.72rem;font-weight:900;color:#9fd3f2;letter-spacing:.08em}
+  .timer-chip.warn{background:#c0392b;animation:timerPulse .5s infinite alternate}
+  .timer-chip.warn .t-lbl{color:#ffd9d2}
+  @keyframes timerPulse{from{transform:scale(1)}to{transform:scale(1.07)}}
+  @media(prefers-reduced-motion:reduce){.timer-chip.warn{animation:none}}
+  .canvas-wrap{position:relative;border-radius:22px;overflow:hidden;border:3px solid #fff;
+    box-shadow:0 16px 38px rgba(23,50,74,.28);background:#aee1f9}
+  canvas#game{display:block;width:100%;aspect-ratio:12.4/12;max-height:640px;touch-action:none}
+  .overlay{position:absolute;pointer-events:none;z-index:3}
+  .vehicle-banner{top:10px;left:50%;transform:translateX(-50%);background:rgba(23,50,74,.88);color:#fff;
+    border-radius:999px;padding:8px 20px;font-weight:900;font-size:1.05rem;white-space:nowrap;
+    box-shadow:0 6px 18px rgba(0,0,0,.3)}
+  .vehicle-banner .w{color:#ffd94d;font-family:"Baloo 2",sans-serif}
+  .pips{top:56px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+  .pips span{background:rgba(255,255,255,.85);border-radius:999px;padding:3px 11px;font-size:.8rem;
+    font-weight:900;color:#6d8aa3;border:2px solid transparent}
+  .pips span.now{border-color:#f07f1e;color:#c25e0d;background:#fff3df}
+  .pips span.done{background:#1fae4e;color:#fff}
+  .pips span.fail{background:#d33;color:#fff}
+  .legend{left:10px;bottom:10px;background:rgba(23,50,74,.82);color:#fff;border-radius:12px;
+    padding:7px 12px;font-size:.74rem;font-weight:700}
+  .legend .bar{height:8px;width:130px;border-radius:99px;margin:4px 0 2px;
+    background:linear-gradient(90deg,#2ecc71,#f1c40f,#e67e22,#e74c3c)}
+  .legend .ends{display:flex;justify-content:space-between}
+  .toast{left:50%;bottom:14px;transform:translateX(-50%) translateY(8px);background:#17324a;color:#fff;
+    border-radius:14px;padding:10px 18px;font-weight:700;font-size:.92rem;opacity:0;transition:all .25s;
+    max-width:92%;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast.warn{background:#b03a2e}
+  .side{display:grid;gap:12px}
+  .panel{background:rgba(255,255,255,.94);border:2px solid #d7ecf7;border-radius:20px;padding:14px;
+    box-shadow:0 8px 22px rgba(23,50,74,.1)}
+  .panel h3{margin:0 0 10px;font-size:.92rem;color:#12456e;letter-spacing:.05em}
+  .mat-info{background:#fdf4e6;border:2px solid #f0dcbb;border-radius:16px;padding:11px 14px}
+  .mat-info .name{font-weight:900;font-size:1.02rem;display:flex;align-items:center;gap:8px;color:#7a4d16}
+  .mat-info .sw{width:30px;height:10px;border-radius:99px;flex:none;background:#c98a4b;
+    box-shadow:inset 0 -3px 0 #9a652f}
+  .mat-info .info{font-size:.84rem;color:#8a6a3f;font-weight:600;line-height:1.6;margin-top:5px}
+  .mat-info .used{margin-top:8px;padding-top:8px;border-top:2px dashed #f0dcbb;
+    font-weight:900;color:#12456e;font-size:.95rem}
+  .mat-info .used b{font-family:"Baloo 2",sans-serif;font-size:1.08rem}
+  .tool-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .tool-btn{border-radius:14px;padding:9px 2px;background:#eef6fb;border:2px solid #d7ecf7;
+    font-weight:900;color:#33536e;font-size:.88rem;line-height:1.35}
+  .tool-btn .ico{display:block;font-size:1.15rem}
+  .tool-btn.on{background:#1b7fb8;color:#fff;border-color:#1b7fb8}
+  .tool-btn:disabled{opacity:.45}
+  .check-list{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:.9rem;font-weight:700;color:#4a6a84}
+  .check-list li{display:flex;gap:8px;align-items:center}
+  .check-list .st{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;
+    font-size:.78rem;color:#fff;background:#c3d5e2}
+  .check-list li.ok .st{background:#1fae4e}
+  .check-list li.bad{color:#b03a2e}.check-list li.bad .st{background:#e74c3c}
+  .hint-box{background:#fff8e6;border:2px dashed #f3d488;border-radius:16px;padding:11px 14px;
+    font-size:.9rem;line-height:1.65;color:#7a5a14;font-weight:500}
+  .hint-box b{color:#b45a12}
+  .test-btn{margin-top:0}
+  .row-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .sub-btn{border-radius:14px;padding:12px;background:#eef6fb;border:2px solid #d7ecf7;font-weight:900;color:#33536e}
+  .sub-btn:active{background:#dceef8}
+
+  /* ---------- result / final ---------- */
+  .modal-back{position:fixed;inset:0;background:rgba(18,45,66,.55);z-index:20;display:grid;place-items:center;padding:16px}
+  .modal{background:#fff;border-radius:26px;max-width:480px;width:100%;padding:26px 22px;text-align:center;
+    box-shadow:0 24px 60px rgba(0,0,0,.35);animation:pop .35s cubic-bezier(.2,1.6,.4,1);max-height:92vh;overflow:auto}
+  @keyframes pop{from{transform:scale(.8) translateY(24px);opacity:0}}
+  .modal .who{font-weight:900;color:#6d8aa3}
+  .modal .big-weight{font-family:"Baloo 2",sans-serif;font-size:4.2rem;font-weight:800;line-height:1.05;color:#12456e}
+  .modal .big-weight small{font-size:.38em;color:#e2703a}
+  .modal .stars{font-size:1.7rem;letter-spacing:.2em}
+  .modal .reason{background:#fdf0ec;border:2px solid #f5c6b8;border-radius:16px;padding:12px 16px;
+    text-align:left;line-height:1.65;font-size:.94rem;color:#7c3a26;margin-top:14px}
+  .modal .reason.good{background:#eafaf0;border-color:#a9e5bf;color:#145c2e}
+  .modal .meta{display:flex;gap:9px;margin-top:14px}
+  .modal .meta div{flex:1;background:#f2f9fd;border-radius:14px;padding:10px 4px}
+  .modal .meta .v{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.15rem;color:#12456e}
+  .modal .meta .k{font-size:.74rem;font-weight:700;color:#6d8aa3}
+  .podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:22px 0 6px}
+  .podium .col{width:104px;text-align:center}
+  .podium .face{width:64px;height:64px;border-radius:50%;margin:0 auto;display:grid;place-items:center;
+    font-size:1.9rem;border:4px solid #fff;box-shadow:0 6px 16px rgba(23,50,74,.25)}
+  .podium .pname{font-weight:900;margin-top:7px;word-break:break-all}
+  .podium .pw{font-family:"Baloo 2",sans-serif;font-weight:800;color:#b45a12}
+  .podium .block{border-radius:14px 14px 0 0;margin-top:8px;display:grid;place-items:center;
+    font-family:"Baloo 2",sans-serif;font-weight:800;color:#fff;font-size:1.5rem}
+  .final-table{width:100%;border-collapse:collapse;margin-top:16px;font-weight:700}
+  .final-table th{font-size:.78rem;color:#6d8aa3;padding:8px 6px;border-bottom:2px solid #d7ecf7;text-align:left}
+  .final-table td{padding:11px 6px;border-bottom:1px solid #e8f2f8}
+  .final-table tr.win td{background:#fff8e6}
+  .recap{display:grid;gap:10px;margin-top:18px;text-align:left}
+  @media(min-width:700px){.recap{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== SETUP ===== -->
+  <section id="screen-setup">
+    <div class="hero">
+      <span class="badge">工程力學 × 多人對戰</span>
+      <h1>蓋橋大師<span class="en">BRIDGE MASTER</span></h1>
+      <p>大家用<b>同一種材料、同一種單價</b>蓋橋，比的不是誰買得起貴材料，
+      而是誰的結構最有效率：<b>用最少材料，撐住最重的車！</b>
+      每人限時蓋橋，全部蓋完後重車連環壓橋考驗——小車、貨車、卡車、坦克一路加重。</p>
+    </div>
+
+    <div class="setup-grid">
+      <div class="card">
+        <h2>👥 參賽玩家（2–5 人）</h2>
+        <div class="seg" id="count-seg"></div>
+        <div id="name-list"></div>
+        <h2 style="margin-top:18px">⏱️ 每人蓋橋限時</h2>
+        <div class="seg" id="time-seg"></div>
+        <p class="foot-note" style="text-align:left;margin-top:8px">時間到自動鎖定該座橋，換下一位；全部人蓋完後一起接受重車考驗。</p>
+        <button class="big-btn" id="start-btn">🏗️ 開始蓋橋大賽</button>
+        <p class="foot-note">輪流用同一支手機傳著玩 · 4–5 人一局約 10–20 分鐘</p>
+      </div>
+
+      <div class="card">
+        <h2>🚛 連環重車測試</h2>
+        <div class="ladder" id="ladder"></div>
+        <h2 style="margin-top:18px">📜 玩法</h2>
+        <ol class="rules">
+          <li><span class="num">1</span><span>輪流限時蓋橋：全部人用<b>同一種桿件，$200 / 公尺</b>，預算上限 <b>$12,000</b>（最多 60 公尺材料）。橋面上下空間都很大，高桁架、深桁架、拱橋、斜拉橋都可以試。</span></li>
+          <li><span class="num">2</span><span>時間到自動鎖定，換下一位。全部蓋完後，依序播放每座橋的連環重車測試：桿件受力變色綠→黃→紅，超過極限就斷裂垮橋！</span></li>
+          <li><span class="num">3</span><span><b>撐住最重者獲勝</b>；同重量比誰花費少。效率 = 撐住重量 ÷ 花費，看誰用最少材料做最堅固的橋。</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="teach">
+      <div class="t"><div class="ico">🔺</div><h3>三角形最穩定</h3>
+        <p>四邊形一推就歪，三角形三邊長度固定、形狀不變。桁架橋就是用一堆三角形把力傳到兩岸支座。</p></div>
+      <div class="t"><div class="ico">↔️</div><h3>拉力與壓力</h3>
+        <p>桁架桿件只承受軸向力：被拉長的是拉力、被壓短的是壓力。橋面上弦通常受壓、下弦受拉。</p></div>
+      <div class="t"><div class="ico">📐</div><h3>桁架越高／越深越省力</h3>
+        <p>力矩 M = 力 × 力臂。桁架高度（力臂）越大，弦桿受力越小。橋面往上做高桁架、往下做深桁架或拱橋，都是同樣的道理。</p></div>
+      <div class="t"><div class="ico">🦵</div><h3>受壓會屈曲</h3>
+        <p>細長的桿件受壓時會先彎折（屈曲）而不是被壓碎。壓桿越長越危險，斜撐能縮短它的有效長度。</p></div>
+    </div>
+  </section>
+
+  <!-- ===== HANDOFF ===== -->
+  <section id="screen-handoff" class="hidden">
+    <div class="card handoff">
+      <div class="avatar" id="ho-avatar">🏗️</div>
+      <h2 id="ho-title">輪到玩家 1</h2>
+      <p id="ho-sub">把手機交給他，蓋一座能撐住最重車輛的橋！</p>
+      <div class="standings" id="ho-standings"></div>
+      <button class="big-btn" id="ho-btn" style="max-width:420px;margin-left:auto;margin-right:auto">開始蓋橋</button>
+    </div>
+  </section>
+
+  <!-- ===== GAME ===== -->
+  <section id="screen-game" class="hidden">
+    <div class="topbar">
+      <div class="player-chip"><span class="dot" id="cur-dot"></span><span id="cur-name">玩家 1</span></div>
+      <div class="timer-chip" id="timer-chip"><span class="t-lbl">剩餘<br>時間</span><span id="timer-text">2:00</span></div>
+      <div class="budget-chip">
+        <div class="lbl" id="budget-lbl">材料花費 / 預算 $12,000</div>
+        <div class="amt" id="budget-amt">$0</div>
+        <div class="budget-bar"><i id="budget-fill" style="width:0%"></i></div>
+      </div>
+    </div>
+
+    <div class="game-grid">
+      <div>
+        <div class="canvas-wrap">
+          <canvas id="game" aria-label="蓋橋畫布：點選格點連接桿件"></canvas>
+          <div class="overlay vehicle-banner hidden" id="vehicle-banner"></div>
+          <div class="overlay pips hidden" id="pips"></div>
+          <div class="overlay legend hidden" id="legend">桿件受力<div class="bar"></div>
+            <div class="ends"><span>安全</span><span>危險</span></div></div>
+          <div class="overlay toast" id="toast"></div>
+        </div>
+        <p class="foot-note" id="build-tip">點一個格點，再點另一個格點，就能連上一根桿件。橋面（中間那一排）要從左岸連到右岸，車才開得過去！上下空間都可以用。</p>
+      </div>
+
+      <div class="side" id="side-panel">
+        <div class="panel" id="build-panel">
+          <h3>🧱 材料（全部同一種）</h3>
+          <div class="mat-info">
+            <span class="name"><span class="sw"></span>桿件 · $200 / 公尺</span>
+            <div class="info">成本只看總長度。想省錢又堅固，靠的是結構形狀——高桁架、深桁架、拱橋、斜拉橋，哪種最有效率？</div>
+            <div class="used">已用材料 <b id="used-len">0.0</b> 公尺 · 花費 <b id="used-cost">$0</b></div>
+          </div>
+          <h3 style="margin-top:16px">🛠️ 工具</h3>
+          <div class="tool-row">
+            <button class="tool-btn on" id="tool-add"><span class="ico">➕</span>連桿</button>
+            <button class="tool-btn" id="tool-del"><span class="ico">🗑️</span>刪桿</button>
+            <button class="tool-btn" id="tool-undo"><span class="ico">↩️</span>復原</button>
+            <button class="tool-btn" id="tool-clear"><span class="ico">🧹</span>清除</button>
+          </div>
+          <div class="row-btns" style="margin-top:9px">
+            <button class="sub-btn" id="btn-example">🌉 範例橋</button>
+            <button class="sub-btn" id="btn-preview">🔍 受力預覽</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>✅ 結構檢查</h3>
+          <ul class="check-list" id="check-list"></ul>
+        </div>
+
+        <div class="hint-box" id="hint-box"></div>
+
+        <button class="big-btn green test-btn" id="btn-test">🔒 完成蓋橋，鎖定！</button>
+        <div class="row-btns hidden" id="test-controls">
+          <button class="sub-btn" id="btn-speed">⏩ 2 倍速</button>
+          <button class="sub-btn" id="btn-stop">⏭️ 快轉到結果</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL ===== -->
+  <section id="screen-final" class="hidden">
+    <div class="card" style="text-align:center">
+      <span class="badge" style="background:#17324a;color:#ffd94d;font-weight:900;font-size:.8rem;padding:5px 14px;border-radius:999px;letter-spacing:.14em">🏆 蓋橋大賽結果</span>
+      <h2 id="final-title" style="font-size:1.9rem;color:#12456e;margin:14px 0 0"></h2>
+      <div class="podium" id="podium"></div>
+      <div id="final-note" style="font-weight:800;color:#b45a12;margin-top:6px"></div>
+      <table class="final-table">
+        <thead><tr><th>名次</th><th>玩家</th><th>撐住重量</th><th>材料花費</th><th>效率（噸/$1000）</th></tr></thead>
+        <tbody id="final-body"></tbody>
+      </table>
+      <div class="row-btns" style="max-width:460px;margin:20px auto 0">
+        <button class="sub-btn" id="btn-again">🔄 同玩家再來一局</button>
+        <button class="sub-btn" id="btn-reset">👥 重新設定玩家</button>
+      </div>
+    </div>
+    <div class="teach recap">
+      <div class="t"><div class="ico">🔺</div><h3>三角形傳力</h3>
+        <p>剛才垮掉的橋，多半是某個四邊形先變形。三角形讓每根桿只受拉或受壓，力一路傳到支座。</p></div>
+      <div class="t"><div class="ico">📐</div><h3>力臂效應</h3>
+        <p>桁架加高一倍，弦桿受力約減半——這就是力矩平衡 ΣM=0 的威力，也是真實桁架橋都做得高高的原因。</p></div>
+      <div class="t"><div class="ico">⚖️</div><h3>效率 = 撐重 ÷ 花費</h3>
+        <p>同一種材料下，贏家往往不是用最多材料的人，而是把材料放在受力路徑上的人。拱橋和深桁架通常效率最高——你們發現了嗎？</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== RESULT MODAL ===== -->
+<div class="modal-back hidden" id="result-back">
+  <div class="modal">
+    <div class="who" id="res-who"></div>
+    <div class="stars" id="res-stars"></div>
+    <div class="big-weight" id="res-weight"></div>
+    <div style="font-weight:900;color:#33536e" id="res-sub"></div>
+    <div class="reason" id="res-reason"></div>
+    <div class="meta">
+      <div><div class="v" id="res-cost"></div><div class="k">材料花費</div></div>
+      <div><div class="v" id="res-eff"></div><div class="k">效率 噸/$1000</div></div>
+      <div><div class="v" id="res-members"></div><div class="k">桿件數量</div></div>
+      <div><div class="v" id="res-rank"></div><div class="k">目前排名</div></div>
+    </div>
+    <button class="big-btn" id="res-next"></button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= constants =================
+   One material for everyone: cost = total length x $200/m.
+   The contest is structural efficiency, not material choice. */
+var BUDGET=12000, PRICE=200, MAXLEN=6.1, DISP_LIMIT=0.4, JOINT_EPS=0.3;
+var ROD={EA:540,dens:0.03,cap:13.5,buck:0.04,mcap:2.6,kb:68,color:"#c98a4b",dark:"#9a652f"};
+var GRID_Y_MIN=-4, GRID_Y_MAX=5;
+var VEHICLES=[
+  {name:"小車",w:1,ico:"🚗",type:"car",color:"#3a9bdc"},
+  {name:"貨車",w:3,ico:"🚐",type:"van",color:"#f39c3c"},
+  {name:"卡車",w:6,ico:"🚚",type:"truck",color:"#e2543e"},
+  {name:"坦克",w:10,ico:"🪖",type:"tank",color:"#5d7a3a"},
+  {name:"超重運輸車",w:15,ico:"🏗️",type:"heavy",color:"#7b4fa6"}
+];
+var PLAYER_COLORS=["#e2543e","#1b7fb8","#1fae4e","#f39c3c","#7b4fa6"];
+var PLAYER_FACES=["🦊","🐼","🦁","🐸","🦉"];
+var ANCHORS={};
+[0,8].forEach(function(ax){for(var ay=0;ay>=-4;ay--)ANCHORS[ax+","+ay]=1;});
+var TIPS=[
+  "<b>力學小提示：</b>上弦桿受壓、下弦桿（橋面）受拉。受壓的桿件怕屈曲，別讓它太長；受拉的桿件多長都沒關係。",
+  "<b>力學小提示：</b>桁架做高或做深，弦桿受力就小——力臂越大，力越小（M = F × d）。橋面上下空間都很大，善用它！",
+  "<b>力學小提示：</b>拱橋把重量變成沿拱身的壓力，一路傳到兩岸低處的支座。材料用得少，但拱腳一定要錨在支座上。",
+  "<b>力學小提示：</b>斜拉橋：高塔＋拉索。拉索受拉不會屈曲；但塔受壓，太細長會屈曲，要用斜撐把塔分段固定。",
+  "<b>力學小提示：</b>效率 = 撐住重量 ÷ 花費。同樣撐 6 噸，花 $4,000 的橋比花 $8,000 的厲害一倍——材料要放在受力路徑上。",
+  "<b>力學小提示：</b>每個橋面節點最好都有斜桿或直桿支撐，力才能傳進結構、再傳到兩岸支座。",
+  "<b>力學小提示：</b>對稱的橋受力也對稱。左右不對稱時，弱的那邊會先斷。"
+];
+
+/* ================= state ================= */
+var players=[], curPlayer=0, playerCount=4;
+var members=[], undoStack=[], nextId=1;
+var tool="add", selectedNode=null, hoverPt=null, dragStart=null;
+var mode="setup"; /* setup|handoff|build|test|collapse|result|final */
+var gamePhase="build"; /* build: everyone builds timed; test: bridges tested in turn */
+var timeLimitMin=2, buildDeadline=0, lastTickSec=-1, lockConfirm=false;
+var previewOn=false, tipIdx=0;
+var test=null; /* {vi, x, phase, timer, speed, passed, analysis, collapse} */
+var particles=[], confetti=[];
+var soundOn=true, audioCtx=null;
+
+function $(id){return document.getElementById(id)}
+function fmt$(n){return "$"+Math.round(n).toLocaleString("en-US")}
+function memberLen(m){return Math.hypot(m.x2-m.x1,m.y2-m.y1)}
+function memberCost(m){return memberLen(m)*PRICE}
+function totalLength(ms){return (ms||members).reduce(function(s,m){return s+memberLen(m)},0)}
+function totalCost(ms){return totalLength(ms)*PRICE}
+function efficiency(weight,cost){return cost>0?weight/(cost/1000):0}
+function key(x,y){return x+","+y}
+function isAnchor(x,y){return !!ANCHORS[key(x,y)]}
+function isDeck(m){return m.y1===0&&m.y2===0}
+
+/* ================= audio (tiny synth) ================= */
+function beep(freq,dur,type,vol,slideTo){
+  if(!soundOn)return;
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    var t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+    if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+    g.gain.setValueAtTime(vol||0.12,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+dur+0.02);
+  }catch(e){}
+}
+function noiseBurst(dur,vol,low){
+  if(!soundOn)return;
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    var t=audioCtx.currentTime,len=audioCtx.sampleRate*dur;
+    var buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),d=buf.getChannelData(0);
+    for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+    var src=audioCtx.createBufferSource();src.buffer=buf;
+    var f=audioCtx.createBiquadFilter();f.type="lowpass";f.frequency.value=low||900;
+    var g=audioCtx.createGain();g.gain.value=vol||0.25;
+    src.connect(f);f.connect(g);g.connect(audioCtx.destination);src.start(t);
+  }catch(e){}
+}
+var sfx={
+  click:function(){beep(660,0.07,"triangle",0.08)},
+  place:function(){beep(220,0.12,"triangle",0.16,140);noiseBurst(0.06,0.08,1600)},
+  remove:function(){beep(330,0.1,"triangle",0.1,180)},
+  error:function(){beep(160,0.18,"square",0.07,120)},
+  pass:function(){[523,659,784].forEach(function(f,i){setTimeout(function(){beep(f,0.22,"triangle",0.14)},i*110)})},
+  snap:function(){noiseBurst(0.28,0.4,2400);beep(90,0.4,"sawtooth",0.18,45)},
+  splash:function(){noiseBurst(0.55,0.22,700)},
+  fanfare:function(){[523,659,784,1046,784,1046].forEach(function(f,i){setTimeout(function(){beep(f,0.3,"triangle",0.15)},i*140)})}
+};
+/* ================= structural analysis (truss FEA) =================
+   Simplified engineering model:
+   - members are two-force truss elements (axial stiffness EA/L)
+   - deck gets extra beam-bending stiffness between panel points
+   - capacity: tension = material cap; compression reduced by buckling
+     factor growing with member length; deck also checked for bending
+     moment from the wheel between supports.                        */
+function capacity(L,force){
+  if(force>=0)return ROD.cap;
+  return ROD.cap/(1+ROD.buck*Math.max(0,L*L-1));
+}
+function supportedXs(ms){
+  var s={0:1,8:1};
+  ms.forEach(function(m){
+    if(!isDeck(m)){if(m.y1===0)s[m.x1]=1;if(m.y2===0)s[m.x2]=1;}
+  });
+  return Object.keys(s).map(Number).sort(function(a,b){return a-b});
+}
+function deckCoverage(ms){
+  var covered=[0,0,0,0,0,0,0,0];
+  ms.forEach(function(m){
+    if(isDeck(m)){
+      var a=Math.min(m.x1,m.x2),b=Math.max(m.x1,m.x2);
+      for(var x=a;x<b;x++)if(x>=0&&x<8)covered[x]=1;
+    }
+  });
+  return covered;
+}
+function analyze(ms,P,wx){
+  var nodes=[],idx={};
+  ms.forEach(function(m){
+    [[m.x1,m.y1],[m.x2,m.y2]].forEach(function(p){
+      var k=key(p[0],p[1]);
+      if(!(k in idx)){idx[k]=nodes.length;nodes.push(p);}
+    });
+  });
+  var n=nodes.length,N=2*n,i,j;
+  var K=[],F=new Array(N).fill(0);
+  for(i=0;i<N;i++){K.push(new Array(N).fill(0));K[i][i]+=JOINT_EPS;}
+  /* self weight */
+  ms.forEach(function(m){
+    var w=ROD.dens*memberLen(m)/2;
+    F[2*idx[key(m.x1,m.y1)]+1]-=w;
+    F[2*idx[key(m.x2,m.y2)]+1]-=w;
+  });
+  /* vehicle load onto covering deck member */
+  var deckM=null;
+  ms.forEach(function(m){
+    if(isDeck(m)&&Math.min(m.x1,m.x2)<=wx&&wx<=Math.max(m.x1,m.x2)){
+      if(!deckM||Math.abs(m.x2-m.x1)<Math.abs(deckM.x2-deckM.x1))deckM=m;
+    }
+  });
+  if(deckM&&P>0){
+    var t=(wx-deckM.x1)/(deckM.x2-deckM.x1);
+    F[2*idx[key(deckM.x1,0)]+1]-=P*(1-t);
+    F[2*idx[key(deckM.x2,0)]+1]-=P*t;
+  }
+  /* axial stiffness */
+  ms.forEach(function(m){
+    var L=memberLen(m),c=(m.x2-m.x1)/L,s=(m.y2-m.y1)/L,k=ROD.EA/L;
+    var d=[2*idx[key(m.x1,m.y1)],2*idx[key(m.x1,m.y1)]+1,2*idx[key(m.x2,m.y2)],2*idx[key(m.x2,m.y2)]+1];
+    var ke=[[c*c,c*s,-c*c,-c*s],[c*s,s*s,-c*s,-s*s],[-c*c,-c*s,c*c,c*s],[-c*s,-s*s,c*s,s*s]];
+    for(var a=0;a<4;a++)for(var b=0;b<4;b++)K[d[a]][d[b]]+=k*ke[a][b];
+  });
+  /* deck beam bending springs (second-difference) */
+  var deckSeg={};
+  ms.forEach(function(m){
+    if(isDeck(m))for(var x=Math.min(m.x1,m.x2);x<Math.max(m.x1,m.x2);x++)deckSeg[x]=1;
+  });
+  for(var gx=1;gx<8;gx++){
+    if(key(gx-1,0) in idx&&key(gx,0) in idx&&key(gx+1,0) in idx&&(gx-1) in deckSeg&&gx in deckSeg){
+      var kb=ROD.kb;
+      var ds=[2*idx[key(gx-1,0)]+1,2*idx[key(gx,0)]+1,2*idx[key(gx+1,0)]+1],v=[1,-2,1];
+      for(i=0;i<3;i++)for(j=0;j<3;j++)K[ds[i]][ds[j]]+=kb*v[i]*v[j];
+    }
+  }
+  /* solve free DOFs (Gauss-Jordan, partial pivot) */
+  var free=[];
+  nodes.forEach(function(p,i2){
+    if(!isAnchor(p[0],p[1])){free.push(2*i2);free.push(2*i2+1);}
+  });
+  var m2=free.length,A=[];
+  for(i=0;i<m2;i++){
+    var row=[];
+    for(j=0;j<m2;j++)row.push(K[free[i]][free[j]]);
+    row.push(F[free[i]]);A.push(row);
+  }
+  for(var col=0;col<m2;col++){
+    var piv=col;
+    for(i=col+1;i<m2;i++)if(Math.abs(A[i][col])>Math.abs(A[piv][col]))piv=i;
+    if(Math.abs(A[piv][col])<1e-5)return{singular:true};
+    var tmp=A[col];A[col]=A[piv];A[piv]=tmp;
+    for(i=0;i<m2;i++){
+      if(i!==col&&A[i][col]!==0){
+        var f=A[i][col]/A[col][col];
+        for(j=col;j<=m2;j++)A[i][j]-=f*A[col][j];
+      }
+    }
+  }
+  var u=new Array(N).fill(0);
+  for(i=0;i<m2;i++)u[free[i]]=A[i][m2]/A[i][i];
+  var disp={},maxDisp=0,deg={};
+  ms.forEach(function(m){
+    deg[key(m.x1,m.y1)]=(deg[key(m.x1,m.y1)]||0)+1;
+    deg[key(m.x2,m.y2)]=(deg[key(m.x2,m.y2)]||0)+1;
+  });
+  nodes.forEach(function(p,i2){
+    var dx=u[2*i2],dy=u[2*i2+1];
+    disp[key(p[0],p[1])]=[dx,dy];
+    /* a dangling free end swaying does not fail the bridge */
+    if(deg[key(p[0],p[1])]>=2||p[1]===0)
+      maxDisp=Math.max(maxDisp,Math.hypot(dx,dy));
+  });
+  /* deck bending moment between supports */
+  var sup=supportedXs(ms),left=0,right=8;
+  sup.forEach(function(x){if(x<=wx)left=Math.max(left,x);if(x>=wx)right=Math.min(right,x);});
+  var span=Math.max(right-left,0.001),a2=wx-left,b2=right-wx;
+  var bendM=0.6*P*a2*b2/span;
+  var forces=[],ratios=[],bendRatio=0,maxRatio=0,worst=-1;
+  ms.forEach(function(m,mi){
+    var L=memberLen(m),c=(m.x2-m.x1)/L,s=(m.y2-m.y1)/L;
+    var i1=idx[key(m.x1,m.y1)],i2=idx[key(m.x2,m.y2)];
+    var ext=(u[2*i2]-u[2*i1])*c+(u[2*i2+1]-u[2*i1+1])*s;
+    var force=ROD.EA/L*ext;
+    var ratio=Math.abs(force)/capacity(L,force);
+    if(m===deckM){bendRatio=bendM/ROD.mcap;ratio+=bendRatio;}
+    forces.push(force);ratios.push(ratio);
+    if(ratio>maxRatio){maxRatio=ratio;worst=mi;}
+  });
+  return{singular:false,forces:forces,ratios:ratios,maxRatio:maxRatio,worst:worst,
+    disp:disp,maxDisp:maxDisp,bendRatio:bendRatio,deckMember:deckM,supportSpan:span};
+}
+
+/* ================= bridge diagnostics ================= */
+function triangleCount(ms){
+  var adj={};
+  ms.forEach(function(m){
+    var a=key(m.x1,m.y1),b=key(m.x2,m.y2);
+    (adj[a]=adj[a]||{})[b]=1;(adj[b]=adj[b]||{})[a]=1;
+  });
+  var nodes=Object.keys(adj),count=0;
+  for(var i=0;i<nodes.length;i++)for(var j=i+1;j<nodes.length;j++)for(var k=j+1;k<nodes.length;k++){
+    if(adj[nodes[i]][nodes[j]]&&adj[nodes[j]][nodes[k]]&&adj[nodes[i]][nodes[k]])count++;
+  }
+  return count;
+}
+function danglingNodes(ms){
+  var deg={};
+  ms.forEach(function(m){
+    deg[key(m.x1,m.y1)]=(deg[key(m.x1,m.y1)]||0)+1;
+    deg[key(m.x2,m.y2)]=(deg[key(m.x2,m.y2)]||0)+1;
+  });
+  return Object.keys(deg).filter(function(k){
+    var p=k.split(",").map(Number);
+    return deg[k]===1&&!isAnchor(p[0],p[1]);
+  }).length;
+}
+function bridgeChecks(){
+  var cov=deckCoverage(members),deckOk=cov.every(function(v){return v===1});
+  var tri=triangleCount(members),sup=supportedXs(members);
+  var midSup=sup.some(function(x){return x>=3&&x<=5});
+  var dang=danglingNodes(members);
+  return[
+    {ok:deckOk,label:deckOk?"橋面完整連通兩岸":"橋面還沒連通（缺 "+cov.filter(function(v){return !v}).length+" 段）"},
+    {ok:tri>=4,label:"三角形數量："+tri+" 個"+(tri>=4?"（夠穩定）":"（太少，結構會變形）")},
+    {ok:midSup,label:midSup?"橋中央有支撐傳力":"橋中央沒有支撐，最容易垮"},
+    {ok:dang===0,label:dang===0?"沒有懸空的桿件末端":"有 "+dang+" 個懸空末端（只連一根桿，浪費材料）"},
+    {ok:totalCost()<=BUDGET,label:"預算內：已用 "+fmt$(totalCost())+" / "+fmt$(BUDGET)}
+  ];
+}
+function updateChecks(){
+  var ul=$("check-list");ul.innerHTML="";
+  bridgeChecks().forEach(function(c){
+    var li=document.createElement("li");
+    li.className=c.ok?"ok":"bad";
+    li.innerHTML='<span class="st">'+(c.ok?"✓":"!")+"</span>"+c.label;
+    ul.appendChild(li);
+  });
+  var cost=totalCost(),amt=$("budget-amt");
+  amt.textContent=fmt$(cost);
+  amt.className="amt"+(cost>BUDGET?" over":"");
+  $("budget-fill").style.width=Math.min(100,cost/BUDGET*100)+"%";
+  $("used-len").textContent=totalLength().toFixed(1);
+  $("used-cost").textContent=fmt$(cost);
+}
+function updateHint(forceTip){
+  var box=$("hint-box"),cov=deckCoverage(members);
+  var deckOk=cov.every(function(v){return v===1});
+  if(members.length===0){
+    box.innerHTML="<b>從橋面開始：</b>先沿著中間那一排格點，從左岸（紅色支座）連到右岸，再往上蓋高桁架、或往下做深桁架／拱橋。或按「範例橋」看基本設計。";
+  }else if(!deckOk){
+    box.innerHTML="<b>橋面還沒通：</b>紅色虛線標出缺口，車開到那裡會掉進河裡。先把橋面補完整，時間到鎖定時可不會等你！";
+  }else if(triangleCount(members)<4){
+    box.innerHTML="<b>三角形太少：</b>四邊形受力會歪斜變形。在橋面上下加斜桿，組成一個個三角形，力才傳得出去。";
+  }else if(danglingNodes(members)>0){
+    box.innerHTML="<b>有懸空末端：</b>只連一根桿的節點撐不了力，白白花材料。把它連回結構，或刪掉省錢。";
+  }else if(forceTip||Math.random()<0.5){
+    box.innerHTML=TIPS[tipIdx++%TIPS.length];
+  }else{
+    box.innerHTML="<b>結構看起來不錯！</b>按「受力預覽」看看 6 噸卡車壓在中央時哪根桿最吃力（越紅越危險）。想更省錢：刪掉幾乎不受力的桿（綠色又長的），想更堅固：幫最紅的那根加一根平行桿分擔。";
+  }
+}
+
+/* ================= building ================= */
+function pushHistory(){undoStack.push(JSON.stringify(members));if(undoStack.length>60)undoStack.shift();}
+function addMember(x1,y1,x2,y2){
+  members.push({id:nextId++,x1:x1,y1:y1,x2:x2,y2:y2});
+}
+function exampleBridge(){
+  pushHistory();members=[];
+  var i;
+  for(i=0;i<8;i++)addMember(i,0,i+1,0);            /* deck */
+  for(i=1;i<7;i++)addMember(i,2,i+1,2);            /* top chord */
+  addMember(0,0,1,2);addMember(8,0,7,2);           /* end posts */
+  for(i=1;i<8;i++)addMember(i,0,i,2);              /* verticals */
+  [[1,0,2,2],[2,2,3,0],[3,0,4,2],[4,2,5,0],[5,0,6,2],[6,2,7,0]].forEach(function(p){
+    addMember(p[0],p[1],p[2],p[3]);                /* diagonals */
+  });
+  selectedNode=null;refreshBuild();
+  toast("範例橋：2 公尺高桁架，用了 "+totalLength().toFixed(1)+" 公尺材料、花費 "+fmt$(totalCost())+
+    "。它能撐 10 噸——你能用更少材料撐一樣重，或同樣花費撐更重嗎？");
+  sfx.place();
+}
+function refreshBuild(){updateChecks();updateHint(false);}
+var toastTimer=null;
+function toast(msg,warn){
+  var t=$("toast");t.textContent=msg;
+  t.className="overlay toast show"+(warn?" warn":"");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove("show")},3400);
+}
+function tryAddMember(a,b){
+  var L=Math.hypot(b.x-a.x,b.y-a.y);
+  if(L<0.5)return false;
+  if(L>MAXLEN){toast("桿件太長了！最長 6 公尺——太長的壓桿會屈曲，工程上也不好運送。",true);sfx.error();return false;}
+  var dup=members.some(function(m){
+    return (m.x1===a.x&&m.y1===a.y&&m.x2===b.x&&m.y2===b.y)||
+           (m.x1===b.x&&m.y1===b.y&&m.x2===a.x&&m.y2===a.y);
+  });
+  if(dup){toast("這兩個節點之間已經有桿件了。想加強，先連到旁邊的節點做三角形。",true);sfx.error();return false;}
+  var cost=L*PRICE;
+  if(totalCost()+cost>BUDGET){
+    toast("預算不足！這根桿要 "+fmt$(cost)+"，只剩 "+fmt$(BUDGET-totalCost())+"。刪掉不受力的桿，把材料用在刀口上。",true);
+    sfx.error();return false;
+  }
+  pushHistory();
+  addMember(a.x,a.y,b.x,b.y);
+  sfx.place();refreshBuild();
+  return true;
+}
+/* ================= canvas & scene ================= */
+var canvas=$("game"),ctx=canvas.getContext("2d");
+var view={w:0,h:0,scale:30,ox:0,oy:0};
+function resizeCanvas(){
+  var r=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);
+  view.w=r.width;view.h=r.height;
+  /* world x -2.2..10.2 (12.4 wide), y -5.7..6.3 (12 tall): deck at y=0,
+     build grid y -4..5 gets room above and below */
+  view.scale=Math.min(r.width/12.4,r.height/12.0);
+  view.ox=r.width/2-4*view.scale;
+  view.oy=r.height/2+0.3*view.scale;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener("resize",resizeCanvas);
+function X(x){return view.ox+x*view.scale}
+function Y(y){return view.oy-y*view.scale}
+function toWorld(px,py){return{x:(px-view.ox)/view.scale,y:(view.oy-py)/view.scale}}
+
+var clouds=[{x:0.5,y:5.5,s:1.1,v:0.05},{x:4.2,y:6.0,s:0.8,v:0.035},{x:7.6,y:5.4,s:1.25,v:0.06},{x:10,y:6.1,s:0.7,v:0.04}];
+function drawScene(t){
+  var w=view.w,h=view.h,s=view.scale;
+  var sky=ctx.createLinearGradient(0,0,0,h);
+  sky.addColorStop(0,"#7ecbf2");sky.addColorStop(0.55,"#c4eafb");sky.addColorStop(1,"#fdf0d2");
+  ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+  /* sun */
+  ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.arc(w-52,48,26,0,7);ctx.fill();
+  ctx.fillStyle="rgba(255,217,77,.35)";ctx.beginPath();ctx.arc(w-52,48,40,0,7);ctx.fill();
+  /* clouds */
+  ctx.fillStyle="rgba(255,255,255,.92)";
+  clouds.forEach(function(c){
+    var cx=X(((c.x+t*c.v)%13.5)-2.4),cy=Y(c.y),r=15*c.s*(s/34);
+    ctx.beginPath();
+    ctx.arc(cx,cy,r,0,7);ctx.arc(cx+r*1.1,cy+r*0.18,r*0.75,0,7);ctx.arc(cx-r*1.1,cy+r*0.22,r*0.7,0,7);
+    ctx.fill();
+  });
+  /* distant mountains */
+  ctx.fillStyle="#8fb8d8";
+  ctx.beginPath();
+  ctx.moveTo(0,Y(0.4));
+  [[-3,3.2],[-1,2.0],[0.6,3.6],[2.2,4.4],[3.8,2.2],[5.4,4.7],[7,2.3],[8.6,4.1],[10.2,2.0],[12,3.4]].forEach(function(p){
+    ctx.lineTo(X(p[0]),Y(p[1]));
+  });
+  ctx.lineTo(w,Y(0.4));ctx.closePath();ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,.85)";
+  [[2.2,4.4],[5.4,4.7],[8.6,4.1]].forEach(function(p){
+    ctx.beginPath();
+    ctx.moveTo(X(p[0]-0.4),Y(p[1]-0.5));ctx.lineTo(X(p[0]),Y(p[1]));ctx.lineTo(X(p[0]+0.4),Y(p[1]-0.5));
+    ctx.lineTo(X(p[0]+0.14),Y(p[1]-0.36));ctx.lineTo(X(p[0]),Y(p[1]-0.52));ctx.lineTo(X(p[0]-0.14),Y(p[1]-0.36));
+    ctx.closePath();ctx.fill();
+  });
+  /* river */
+  var riverY=Y(-4.9);
+  var rg=ctx.createLinearGradient(0,riverY,0,h);
+  rg.addColorStop(0,"#3aa7d6");rg.addColorStop(1,"#1668a0");
+  ctx.fillStyle=rg;ctx.fillRect(0,riverY,w,h-riverY);
+  ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=2;ctx.lineCap="round";
+  for(var i=0;i<9;i++){
+    var wx2=((i*1.7+t*0.55)%13.5)-2.7,wy2=-5.12-(i%3)*0.28;
+    ctx.beginPath();ctx.moveTo(X(wx2),Y(wy2));
+    ctx.quadraticCurveTo(X(wx2+0.28),Y(wy2)+4,X(wx2+0.56),Y(wy2));ctx.stroke();
+  }
+  /* cliffs (drawn past the world edge so wide screens stay filled) */
+  drawCliff(-4.5,0,1,t);drawCliff(8,12.5,-1,t);
+  /* trees */
+  drawTree(-1.55,0,1.15);drawTree(-0.75,0,0.8);drawTree(9.35,0,1.05);drawTree(8.72,0,0.7);
+  /* goal flag */
+  ctx.strokeStyle="#6b4a2a";ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(X(8.45),Y(0));ctx.lineTo(X(8.45),Y(1.05));ctx.stroke();
+  ctx.fillStyle="#e2543e";ctx.beginPath();
+  ctx.moveTo(X(8.45),Y(1.05));
+  ctx.quadraticCurveTo(X(8.78),Y(0.97)+Math.sin(t*6)*2,X(9.02),Y(0.9));
+  ctx.lineTo(X(8.45),Y(0.76));ctx.closePath();ctx.fill();
+  /* start sign */
+  ctx.fillStyle="#17324a";roundRect(X(-2.05),Y(0.92),64,22,6);ctx.fill();
+  ctx.fillStyle="#ffd94d";ctx.font="900 12px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+  ctx.fillText("車輛測試",X(-2.05)+32,Y(0.92)+15);
+}
+function drawCliff(x0,x1,dir,t){
+  var top=Y(0),bot=Y(-4.9);
+  var g=ctx.createLinearGradient(X(x0),0,X(x1),0);
+  if(dir>0){g.addColorStop(0,"#9c7a5c");g.addColorStop(1,"#6e5138");}
+  else{g.addColorStop(0,"#6e5138");g.addColorStop(1,"#9c7a5c");}
+  ctx.fillStyle=g;ctx.beginPath();
+  ctx.moveTo(X(x0),top);ctx.lineTo(X(x1),top);
+  if(dir>0){ctx.lineTo(X(x1-0.18),Y(-1.6));ctx.lineTo(X(x1-0.04),Y(-3.2));ctx.lineTo(X(x1-0.26),bot);}
+  else{ctx.lineTo(X(x0+0.26),bot);ctx.lineTo(X(x0+0.04),Y(-3.2));ctx.lineTo(X(x0+0.18),Y(-1.6));}
+  ctx.lineTo(X(x0),bot);ctx.closePath();ctx.fill();
+  /* strata */
+  ctx.strokeStyle="rgba(60,38,20,.35)";ctx.lineWidth=2;
+  [-1.2,-2.4,-3.6].forEach(function(yy){
+    ctx.beginPath();ctx.moveTo(X(x0),Y(yy));
+    ctx.quadraticCurveTo(X((x0+x1)/2),Y(yy)+5,X(x1),Y(yy));ctx.stroke();
+  });
+  /* grass */
+  ctx.fillStyle="#58b368";ctx.beginPath();
+  ctx.moveTo(X(x0),top+2);ctx.lineTo(X(x1),top+2);ctx.lineTo(X(x1),top-7);
+  for(var gx=x1;gx>x0;gx-=0.28)ctx.lineTo(X(gx-0.14),top-13-Math.abs(Math.sin(gx*7))*4);
+  ctx.closePath();ctx.fill();
+  /* road on cliff top */
+  ctx.fillStyle="#4a4a52";ctx.fillRect(X(x0),top-3,X(x1)-X(x0),6);
+  ctx.fillStyle="#ffd94d";
+  for(var rx=x0+0.15;rx<x1-0.2;rx+=0.55)ctx.fillRect(X(rx),top-1,14,2.5);
+}
+function drawTree(x,y,sc){
+  var s=view.scale*sc;
+  ctx.fillStyle="#6b4a2a";ctx.fillRect(X(x)-2.5,Y(y)-s*0.32,5,s*0.32);
+  ctx.fillStyle="#2e7d4f";
+  [[0.52,0.3],[0.4,0.55],[0.27,0.78]].forEach(function(l){
+    ctx.beginPath();
+    ctx.moveTo(X(x)-s*l[0]/2,Y(y)-s*l[1]+s*0.24);
+    ctx.lineTo(X(x),Y(y)-s*l[1]-s*0.22);
+    ctx.lineTo(X(x)+s*l[0]/2,Y(y)-s*l[1]+s*0.24);
+    ctx.closePath();ctx.fill();
+  });
+}
+function roundRect(x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function stressColor(ratio){
+  var stops=[[0,[46,204,113]],[0.45,[46,204,113]],[0.65,[241,196,15]],[0.85,[230,126,34]],[1,[231,76,60]]];
+  ratio=Math.max(0,Math.min(1,ratio));
+  for(var i=1;i<stops.length;i++){
+    if(ratio<=stops[i][0]){
+      var a=stops[i-1],b=stops[i],f=(ratio-a[0])/(b[0]-a[0]||1);
+      var c=a[1].map(function(v,k){return Math.round(v+(b[1][k]-v)*f)});
+      return "rgb("+c.join(",")+")";
+    }
+  }
+  return "rgb(231,76,60)";
+}
+function drawMember(m,analysis,t,alpha){
+  var d1=[0,0],d2=[0,0];
+  if(analysis&&analysis.disp){
+    d1=analysis.disp[key(m.x1,m.y1)]||[0,0];
+    d2=analysis.disp[key(m.x2,m.y2)]||[0,0];
+    var cap=0.45;
+    d1=[Math.max(-cap,Math.min(cap,d1[0])),Math.max(-cap,Math.min(cap,d1[1]))];
+    d2=[Math.max(-cap,Math.min(cap,d2[0])),Math.max(-cap,Math.min(cap,d2[1]))];
+  }
+  var ax=X(m.x1+d1[0]),ay=Y(m.y1+d1[1]),bx=X(m.x2+d2[0]),by=Y(m.y2+d2[1]);
+  var ratio=analysis&&analysis.ratios?analysis.ratios[members.indexOf(m)]:null;
+  ctx.save();ctx.globalAlpha=alpha==null?1:alpha;ctx.lineCap="round";
+  var wScale=Math.max(0.8,Math.min(1.5,view.scale/36));
+  var baseW=(isDeck(m)?11:8)*wScale;
+  /* outline */
+  ctx.strokeStyle="rgba(30,45,60,.55)";ctx.lineWidth=baseW+3.5*wScale;
+  ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();
+  /* body */
+  ctx.strokeStyle=ratio!=null?stressColor(ratio):ROD.color;
+  if(ratio!=null&&ratio>0.88)ctx.lineWidth=baseW+Math.sin(t*22)*1.6;
+  else ctx.lineWidth=baseW;
+  ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();
+  if(ratio==null){
+    /* material texture */
+    ctx.strokeStyle=ROD.dark;ctx.lineWidth=2;ctx.globalAlpha=(alpha==null?1:alpha)*0.55;
+    ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();
+    ctx.globalAlpha=alpha==null?1:alpha;
+  }
+  if(isDeck(m)){
+    /* road surface */
+    ctx.strokeStyle="#4a4a52";ctx.lineWidth=4;
+    ctx.beginPath();ctx.moveTo(ax,ay-6);ctx.lineTo(bx,by-6);ctx.stroke();
+    ctx.strokeStyle="#ffd94d";ctx.lineWidth=1.8;ctx.setLineDash([9,9]);
+    ctx.beginPath();ctx.moveTo(ax,ay-6);ctx.lineTo(bx,by-6);ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  ctx.restore();
+  return[ax,ay,bx,by];
+}
+function drawGridAndNodes(t){
+  /* faint grid dots */
+  for(var gx=0;gx<=8;gx++)for(var gy=GRID_Y_MIN;gy<=GRID_Y_MAX;gy++){
+    ctx.fillStyle="rgba(255,255,255,.5)";
+    ctx.beginPath();ctx.arc(X(gx),Y(gy),3,0,7);ctx.fill();
+    ctx.fillStyle="rgba(27,127,184,.65)";
+    ctx.beginPath();ctx.arc(X(gx),Y(gy),1.6,0,7);ctx.fill();
+  }
+  /* used joints */
+  var seen={};
+  members.forEach(function(m){
+    [[m.x1,m.y1],[m.x2,m.y2]].forEach(function(p){
+      var k=key(p[0],p[1]);if(seen[k])return;seen[k]=1;
+      ctx.fillStyle="#ffd94d";ctx.strokeStyle="#8a6a2f";ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),5.5,0,7);ctx.fill();ctx.stroke();
+    });
+  });
+  /* anchors */
+  Object.keys(ANCHORS).forEach(function(k){
+    var p=k.split(",").map(Number);
+    ctx.fillStyle="#e2543e";ctx.strokeStyle="#fff";ctx.lineWidth=2;
+    roundRect(X(p[0])-7,Y(p[1])-7,14,14,3);ctx.fill();ctx.stroke();
+  });
+  ctx.fillStyle="rgba(23,50,74,.75)";ctx.font="700 11px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+  ctx.fillText("支座",X(0),Y(0)+24);ctx.fillText("支座",X(8),Y(0)+24);
+  /* deck gaps */
+  if(mode==="build"){
+    var cov=deckCoverage(members);
+    cov.forEach(function(v,i){
+      if(!v){
+        ctx.strokeStyle="rgba(231,76,60,"+(0.55+Math.sin(t*5)*0.35)+")";
+        ctx.lineWidth=4;ctx.setLineDash([7,7]);ctx.lineCap="round";
+        ctx.beginPath();ctx.moveTo(X(i),Y(0));ctx.lineTo(X(i+1),Y(0));ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    });
+  }
+  /* selected node + preview line */
+  if(selectedNode&&mode==="build"){
+    ctx.strokeStyle="#f07f1e";ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.arc(X(selectedNode.x),Y(selectedNode.y),11+Math.sin(t*6)*2,0,7);ctx.stroke();
+    if(hoverPt){
+      var L=Math.hypot(hoverPt.x-selectedNode.x,hoverPt.y-selectedNode.y);
+      var snap=nearestNode(hoverPt,0.62);
+      var end=snap||hoverPt;
+      var ok=snap&&L<=MAXLEN&&totalCost()+L*PRICE<=BUDGET;
+      ctx.strokeStyle=ok?"rgba(31,174,78,.9)":"rgba(231,76,60,.75)";
+      ctx.lineWidth=7;ctx.lineCap="round";ctx.setLineDash(snap?[]:[8,7]);
+      ctx.beginPath();ctx.moveTo(X(selectedNode.x),Y(selectedNode.y));ctx.lineTo(X(end.x),Y(end.y));ctx.stroke();
+      ctx.setLineDash([]);
+      if(snap&&L>0.4){
+        var label=L.toFixed(1)+"m · "+fmt$(L*PRICE);
+        ctx.font="900 13px 'Noto Sans TC',sans-serif";
+        var tw=ctx.measureText(label).width+16;
+        var mx=(X(selectedNode.x)+X(end.x))/2,my=(Y(selectedNode.y)+Y(end.y))/2-18;
+        ctx.fillStyle="rgba(23,50,74,.9)";roundRect(mx-tw/2,my-13,tw,24,8);ctx.fill();
+        ctx.fillStyle="#fff";ctx.textAlign="center";ctx.fillText(label,mx,my+4);
+      }
+    }
+  }
+}
+function nearestNode(wp,maxDist){
+  var best=null,bd=1e9;
+  for(var gx=0;gx<=8;gx++)for(var gy=GRID_Y_MIN;gy<=GRID_Y_MAX;gy++){
+    var d=Math.hypot(gx-wp.x,gy-wp.y);
+    if(d<bd){bd=d;best={x:gx,y:gy};}
+  }
+  return bd<=(maxDist||0.55)?best:null;
+}
+/* ================= vehicles ================= */
+function drawWheel(x,y,r,rot){
+  ctx.fillStyle="#26313c";ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+  ctx.fillStyle="#aebfca";ctx.beginPath();ctx.arc(x,y,r*0.48,0,7);ctx.fill();
+  ctx.strokeStyle="#26313c";ctx.lineWidth=2;
+  for(var i=0;i<3;i++){
+    var a=rot+i*Math.PI*2/3;
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(a)*r*0.45,y+Math.sin(a)*r*0.45);ctx.stroke();
+  }
+}
+function drawVehicle(v,wx,wy,angle,rot,alpha){
+  var s=view.scale;
+  ctx.save();
+  ctx.globalAlpha=alpha==null?1:alpha;
+  ctx.translate(X(wx),Y(wy)-8);
+  ctx.rotate(angle||0);
+  var u=s/34; /* unit scale */
+  ctx.scale(u,u);
+  ctx.lineJoin="round";
+  if(v.type==="car"){
+    ctx.fillStyle=v.color;
+    roundRect(-34,-26,68,20,8);ctx.fill();
+    roundRect(-20,-42,38,20,8);ctx.fill();
+    ctx.fillStyle="#cfeefb";roundRect(-16,-39,15,14,4);ctx.fill();roundRect(2,-39,13,14,4);ctx.fill();
+    ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.arc(32,-17,4,0,7);ctx.fill();
+    drawWheel(-20,-6,10,rot);drawWheel(20,-6,10,rot);
+  }else if(v.type==="van"){
+    ctx.fillStyle=v.color;roundRect(-40,-46,80,40,9);ctx.fill();
+    ctx.fillStyle="#fff3df";roundRect(-40,-46,52,40,9);ctx.fill();
+    ctx.fillStyle="#cfeefb";roundRect(18,-42,18,17,4);ctx.fill();
+    ctx.fillStyle="#8a6a2f";ctx.font="900 15px 'Baloo 2',sans-serif";ctx.textAlign="center";
+    ctx.fillText("3t",-14,-20);
+    drawWheel(-24,-6,11,rot);drawWheel(24,-6,11,rot);
+  }else if(v.type==="truck"){
+    ctx.fillStyle="#f4f7f9";ctx.strokeStyle="#b9c9d4";ctx.lineWidth=2;
+    roundRect(-52,-52,62,46,5);ctx.fill();ctx.stroke();
+    ctx.fillStyle=v.color;roundRect(12,-40,32,34,7);ctx.fill();
+    ctx.fillStyle="#cfeefb";roundRect(24,-37,17,15,4);ctx.fill();
+    ctx.fillStyle="#e2543e";ctx.font="900 19px 'Baloo 2',sans-serif";ctx.textAlign="center";
+    ctx.fillText("6t",-21,-22);
+    drawWheel(-38,-6,11,rot);drawWheel(-14,-6,11,rot);drawWheel(30,-6,11,rot);
+  }else if(v.type==="tank"){
+    ctx.fillStyle="#46592c";roundRect(-46,-24,92,20,10);ctx.fill();
+    ctx.fillStyle="#2e3d1e";
+    for(var i=0;i<6;i++){ctx.beginPath();ctx.arc(-36+i*14.5,-14,6.5,0,7);ctx.fill();}
+    ctx.fillStyle=v.color;
+    ctx.beginPath();ctx.moveTo(-40,-24);ctx.lineTo(-30,-40);ctx.lineTo(28,-40);ctx.lineTo(42,-24);ctx.closePath();ctx.fill();
+    roundRect(-16,-56,36,18,7);ctx.fill();
+    ctx.fillStyle="#46592c";ctx.fillRect(18,-52,46,7);
+    ctx.fillStyle="#2e3d1e";ctx.fillRect(58,-54,8,11);
+    ctx.fillStyle="#fff";ctx.font="900 14px 'Baloo 2',sans-serif";ctx.textAlign="center";
+    ctx.fillText("10t",-24,-27);
+  }else{ /* heavy */
+    ctx.fillStyle="#4a4a52";roundRect(-58,-20,116,12,4);ctx.fill();
+    ctx.fillStyle="#8a6a2f";roundRect(-52,-64,58,44,4);ctx.fill();
+    ctx.strokeStyle="#6e5138";ctx.lineWidth=3;
+    ctx.strokeRect(-52,-64,58,44);
+    ctx.beginPath();ctx.moveTo(-52,-64);ctx.lineTo(6,-20);ctx.moveTo(6,-64);ctx.lineTo(-52,-20);ctx.stroke();
+    ctx.fillStyle=v.color;roundRect(14,-44,40,36,8);ctx.fill();
+    ctx.fillStyle="#cfeefb";roundRect(34,-41,17,16,4);ctx.fill();
+    ctx.fillStyle="#fff";ctx.font="900 16px 'Baloo 2',sans-serif";ctx.textAlign="center";
+    ctx.fillText("15t",-23,-36);
+    drawWheel(-42,-7,11,rot);drawWheel(-16,-7,11,rot);drawWheel(16,-7,11,rot);drawWheel(42,-7,11,rot);
+  }
+  ctx.restore();
+}
+
+/* ================= particles & collapse ================= */
+function spawnSplinters(x,y,color,n){
+  for(var i=0;i<n;i++){
+    particles.push({x:x,y:y,vx:(Math.random()-0.5)*3.4,vy:Math.random()*2.6+0.6,
+      rot:Math.random()*7,vr:(Math.random()-0.5)*14,life:1.4+Math.random(),color:color,len:0.14+Math.random()*0.3});
+  }
+}
+function spawnSplash(x){
+  for(var i=0;i<26;i++){
+    particles.push({x:x+(Math.random()-0.5)*0.8,y:-4.85,vx:(Math.random()-0.5)*2.6,vy:1.6+Math.random()*2.6,
+      rot:0,vr:0,life:0.8+Math.random()*0.5,color:"#bfe9fb",len:0.1,drop:true});
+  }
+  sfx.splash();
+}
+function spawnConfetti(){
+  var colors=["#e2543e","#ffd94d","#1fae4e","#1b7fb8","#f39c3c","#7b4fa6"];
+  for(var i=0;i<90;i++){
+    confetti.push({x:Math.random()*10-1,y:6.2+Math.random()*1.6,vx:(Math.random()-0.5)*0.7,
+      vy:-0.7-Math.random()*0.9,rot:Math.random()*7,vr:(Math.random()-0.5)*9,
+      color:colors[i%colors.length],life:3.2});
+  }
+}
+function stepParticles(dt){
+  particles=particles.filter(function(p){
+    p.life-=dt;p.vy-=6.5*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;
+    return p.life>0&&p.y>-6.2;
+  });
+  confetti=confetti.filter(function(p){
+    p.life-=dt;p.x+=p.vx*dt+Math.sin(p.life*5)*0.008;p.y+=p.vy*dt;p.rot+=p.vr*dt;
+    return p.life>0&&p.y>-5.2;
+  });
+}
+function drawParticles(){
+  particles.forEach(function(p){
+    ctx.save();ctx.translate(X(p.x),Y(p.y));ctx.rotate(p.rot);
+    ctx.globalAlpha=Math.min(1,p.life);
+    if(p.drop){ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(0,0,3.4,0,7);ctx.fill();}
+    else{ctx.strokeStyle=p.color;ctx.lineWidth=4;ctx.lineCap="round";
+      ctx.beginPath();ctx.moveTo(-p.len*view.scale/2,0);ctx.lineTo(p.len*view.scale/2,0);ctx.stroke();}
+    ctx.restore();
+  });
+  confetti.forEach(function(p){
+    ctx.save();ctx.translate(X(p.x),Y(p.y));ctx.rotate(p.rot);
+    ctx.fillStyle=p.color;ctx.fillRect(-5,-3,10,6);ctx.restore();
+  });
+  ctx.globalAlpha=1;
+}
+
+/* Verlet collapse: joints become particles, members distance constraints */
+function startCollapse(brokenIdx,reason){
+  var pts={},list=[];
+  members.forEach(function(m){
+    [[m.x1,m.y1],[m.x2,m.y2]].forEach(function(p){
+      var k=key(p[0],p[1]);
+      if(!pts[k]){
+        var disp=test.analysis&&test.analysis.disp?test.analysis.disp[k]:[0,0];
+        var pt={x:p[0]+(disp?disp[0]:0),y:p[1]+(disp?disp[1]:0),px:0,py:0,pin:isAnchor(p[0],p[1])};
+        pt.px=pt.x;pt.py=pt.y;pts[k]=pt;list.push(pt);
+      }
+    });
+  });
+  var cons=[];
+  members.forEach(function(m,i){
+    if(i===brokenIdx)return;
+    cons.push({a:pts[key(m.x1,m.y1)],b:pts[key(m.x2,m.y2)],rest:memberLen(m),m:m,broken:false});
+  });
+  var bm=members[brokenIdx];
+  if(bm)spawnSplinters((bm.x1+bm.x2)/2,(bm.y1+bm.y2)/2,ROD.color,16);
+  test.collapse={pts:list,cons:cons,timer:0,reason:reason,brokenMember:bm||null,
+    veh:{x:test.x,y:test.vehY,vx:1.1,vy:0,rot:0,vr:0.9,splashed:false}};
+  test.phase="collapse";mode="collapse";
+  sfx.snap();
+  toast("💥 橋垮了！",true);
+}
+function stepCollapse(dt){
+  var c=test.collapse;c.timer+=dt;
+  var sub=3,sdt=Math.min(dt,0.033)/sub;
+  for(var s=0;s<sub;s++){
+    c.pts.forEach(function(p){
+      if(p.pin)return;
+      var vx=(p.x-p.px)*0.985,vy=(p.y-p.py)*0.985;
+      p.px=p.x;p.py=p.y;
+      p.x+=vx;p.y+=vy-7.5*sdt*sdt*3.2;
+      if(p.y<-5.0){p.y=-5.0;p.py=p.y+vy*0.3;}
+    });
+    for(var it=0;it<10;it++){
+      c.cons.forEach(function(con){
+        if(con.broken)return;
+        var dx=con.b.x-con.a.x,dy=con.b.y-con.a.y;
+        var d=Math.hypot(dx,dy)||0.0001,diff=(d-con.rest)/d;
+        if(d>con.rest*1.16&&c.timer>0.15){
+          con.broken=true;
+          spawnSplinters((con.a.x+con.b.x)/2,(con.a.y+con.b.y)/2,ROD.color,7);
+          return;
+        }
+        var wa=con.a.pin?0:0.5,wb=con.b.pin?0:0.5;
+        if(con.a.pin&&!con.b.pin)wb=1;
+        if(con.b.pin&&!con.a.pin)wa=1;
+        con.a.x+=dx*diff*wa;con.a.y+=dy*diff*wa;
+        con.b.x-=dx*diff*wb;con.b.y-=dy*diff*wb;
+      });
+    }
+  }
+  var v=c.veh;
+  if(v.x<0.1){v.y=0;v.vy=0;v.rot=0;v.vx*=0.85;}
+  else{v.vy-=7.5*dt;v.x+=v.vx*dt;v.y+=v.vy*dt;v.rot+=v.vr*dt;}
+  if(v.y<-4.8&&!v.splashed){v.splashed=true;spawnSplash(v.x);}
+  if(v.y<-5.2){v.y=-5.2;v.vy=0;v.vx*=0.9;v.vr*=0.8;}
+  if(c.timer>2.9)finishTest(false);
+}
+function drawCollapse(t){
+  var c=test.collapse;
+  c.cons.forEach(function(con){
+    if(con.broken)return;
+    var m=con.m;
+    ctx.save();ctx.lineCap="round";
+    ctx.strokeStyle="rgba(30,45,60,.55)";ctx.lineWidth=(isDeck(m)?11:8)+3.5;
+    ctx.beginPath();ctx.moveTo(X(con.a.x),Y(con.a.y));ctx.lineTo(X(con.b.x),Y(con.b.y));ctx.stroke();
+    ctx.strokeStyle=ROD.color;ctx.lineWidth=isDeck(m)?11:8;
+    ctx.beginPath();ctx.moveTo(X(con.a.x),Y(con.a.y));ctx.lineTo(X(con.b.x),Y(con.b.y));ctx.stroke();
+    ctx.restore();
+  });
+  var v=c.veh;
+  drawVehicle(VEHICLES[test.vi],v.x,v.y,v.rot,v.x*3,v.y<-4.95?0.55:1);
+}
+/* ================= test flow ================= */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){
+  return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function setTestUI(on){
+  $("build-panel").classList.toggle("hidden",on);
+  $("btn-test").classList.toggle("hidden",on);
+  $("test-controls").classList.toggle("hidden",!on);
+  $("vehicle-banner").classList.toggle("hidden",!on);
+  $("pips").classList.toggle("hidden",!on);
+  $("legend").classList.toggle("hidden",!on&&!previewOn);
+  $("timer-chip").classList.toggle("hidden",on);
+  $("budget-lbl").textContent=on?"這座橋的材料花費":"材料花費 / 預算 "+fmt$(BUDGET);
+  $("build-tip").textContent=on
+    ?"桿件顏色代表受力程度：綠色安全、黃色吃力、紅色快斷了。注意看哪根桿先變紅！"
+    :"點一個格點，再點另一個格點，就能連上一根桿件。橋面（中間那一排）要從左岸連到右岸，車才開得過去！上下空間都可以用。";
+}
+function updatePips(){
+  var p=$("pips");p.innerHTML="";
+  VEHICLES.forEach(function(v,i){
+    var s=document.createElement("span");
+    s.textContent=v.w+"t";
+    if(test){
+      if(v.w<=test.passed)s.className="done";
+      else if(i===test.vi&&test.phase==="collapse")s.className="fail";
+      else if(i===test.vi)s.className="now";
+    }
+    p.appendChild(s);
+  });
+}
+function vehicleBanner(html){$("vehicle-banner").innerHTML=html;}
+function firstGapX(ms){
+  var cov=deckCoverage(ms);
+  for(var i=0;i<8;i++)if(!cov[i])return i;
+  return null;
+}
+function startTestForPlayer(i){
+  curPlayer=i;
+  var p=players[i];
+  members=JSON.parse(JSON.stringify(p.bridge||[]));
+  selectedNode=null;previewOn=false;$("btn-preview").textContent="🔍 受力預覽";
+  test={vi:0,x:-1.45,phase:"intro",timer:0,speed:1,passed:0,analysis:null,
+    vehY:0,vehAngle:0,rot:0,failInfo:null,collapse:null,gapX:firstGapX(members),fall:null};
+  mode="test";setTestUI(true);updatePips();
+  $("btn-speed").textContent="⏩ 2 倍速";
+  $("cur-dot").style.background=PLAYER_COLORS[i];
+  $("cur-name").textContent=PLAYER_FACES[i]+" "+p.name+" 的橋接受考驗";
+  $("budget-amt").textContent=fmt$(p.cost);
+  $("budget-amt").className="amt";
+  $("budget-fill").style.width=Math.min(100,p.cost/BUDGET*100)+"%";
+  updateChecks();
+  $("hint-box").innerHTML="<b>"+esc(p.name)+" 的橋</b>：用了 "+totalLength().toFixed(1)+
+    " 公尺材料、花費 "+fmt$(p.cost)+"。車輛由輕到重逐台壓橋，看它能撐到哪一台！";
+  showScreen("screen-game");resizeCanvas();
+  var v=VEHICLES[0];
+  vehicleBanner(esc(p.name)+" 的橋 · 第 1 台："+v.ico+" "+v.name+" <span class='w'>"+v.w+" 噸</span>");
+  sfx.click();
+}
+/* lock current player's bridge (early finish or time up), move on */
+function lockBridge(auto){
+  var p=players[curPlayer];
+  p.bridge=JSON.parse(JSON.stringify(members));
+  p.cost=totalCost();
+  selectedNode=null;dragStart=null;hoverPt=null;
+  if(auto){sfx.error();setTimeout(function(){beep(196,0.5,"square",0.1,147)},180);}
+  else sfx.pass();
+  if(curPlayer+1<players.length){
+    var lockedName=p.name,lockedCost=p.cost;
+    curPlayer++;
+    showHandoff(auto?("⏰ 時間到！"+lockedName+" 的橋已自動鎖定（花費 "+fmt$(lockedCost)+"）。")
+      :("🔒 "+lockedName+" 的橋已鎖定（花費 "+fmt$(lockedCost)+"）。"));
+  }else{
+    showTestIntro(auto);
+  }
+}
+function skipTest(){
+  if(!test||mode==="result")return;
+  /* fast-forward: scan each remaining vehicle synchronously */
+  while(test.vi<VEHICLES.length){
+    var v=VEHICLES[test.vi];
+    if(test.gapX!=null){
+      test.failInfo={type:"gap"};
+      finishTest(false);return;
+    }
+    var failed=false,worstA=null;
+    for(var wx=0.1;wx<=7.91;wx+=0.1){
+      var a=analyze(members,v.w,wx);
+      if(a.singular||a.maxRatio>1||a.maxDisp>DISP_LIMIT){failed=true;worstA=a;break;}
+    }
+    if(failed){
+      test.x=wx;
+      if(worstA&&!worstA.singular){
+        var m=members[worstA.worst],f=worstA.forces[worstA.worst];
+        test.failInfo={type:worstA.maxDisp>DISP_LIMIT&&worstA.maxRatio<=1?"deform":
+          (m===worstA.deckMember&&worstA.bendRatio>=worstA.maxRatio/2?"bending":(f<0?"compression":"tension")),
+          member:m,force:f,ratio:worstA.maxRatio,bendRatio:worstA.bendRatio,
+          supportSpan:worstA.supportSpan,cap:capacity(memberLen(m),f)};
+      }else test.failInfo={type:"mechanism"};
+      finishTest(false);return;
+    }
+    test.passed=v.w;test.vi++;
+  }
+  finishTest(true);
+}
+function startFall(){
+  test.failInfo={type:"gap"};
+  test.phase="fall";test.timer=0;
+  test.fall={x:test.x,y:test.vehY,vx:1.6,vy:0,rot:test.vehAngle,vr:1.1,splashed:false};
+  updatePips();
+  toast("🕳️ 橋面有缺口，車掉下去了！",true);
+  sfx.snap();
+}
+function triggerCollapse(analysis){
+  var v=VEHICLES[test.vi],brokenIdx,info={};
+  if(analysis.singular){
+    /* break a mid deck member for the visual */
+    brokenIdx=0;var best=1e9;
+    members.forEach(function(m,i){
+      if(isDeck(m)){var d=Math.abs((m.x1+m.x2)/2-4);if(d<best){best=d;brokenIdx=i;}}
+    });
+    info={type:"mechanism"};
+  }else{
+    brokenIdx=analysis.worst;
+    var m=members[brokenIdx],f=analysis.forces[brokenIdx];
+    info={type:analysis.maxDisp>DISP_LIMIT&&analysis.maxRatio<=1?"deform":
+      (m===analysis.deckMember&&analysis.bendRatio>=analysis.maxRatio/2?"bending":(f<0?"compression":"tension")),
+      member:m,force:f,ratio:analysis.maxRatio,bendRatio:analysis.bendRatio,
+      supportSpan:analysis.supportSpan,cap:capacity(memberLen(m),f)};
+  }
+  test.failInfo=info;
+  test.analysis=analysis.singular?null:analysis;
+  updatePips();
+  startCollapse(brokenIdx,info.type);
+}
+function stepTest(dt){
+  if(!test)return;
+  var v=VEHICLES[test.vi];
+  if(test.phase==="intro"){
+    test.timer+=dt;test.x=-1.45;test.vehY=0;test.vehAngle=0;
+    test.analysis=analyze(members,0,4);
+    if(test.timer>1.05){test.phase="drive";test.timer=0;}
+    return;
+  }
+  if(test.phase==="passed"){
+    test.timer+=dt;
+    if(test.timer>1.15){
+      test.vi++;
+      if(test.vi>=VEHICLES.length){finishTest(true);return;}
+      test.x=-1.45;test.phase="intro";test.timer=0;test.vehY=0;test.vehAngle=0;
+      var nv=VEHICLES[test.vi];
+      vehicleBanner(esc(players[curPlayer].name)+" 的橋 · 第 "+(test.vi+1)+" 台："+nv.ico+" "+nv.name+" <span class='w'>"+nv.w+" 噸</span>");
+      updatePips();
+    }
+    return;
+  }
+  if(test.phase==="collapse"){stepCollapse(dt);return;}
+  if(test.phase==="fall"){
+    test.timer+=dt;
+    var fv=test.fall;
+    fv.vy-=7.5*dt;fv.x+=fv.vx*dt;fv.y+=fv.vy*dt;fv.rot+=fv.vr*dt;
+    if(fv.y<-4.8&&!fv.splashed){fv.splashed=true;spawnSplash(fv.x);}
+    if(fv.y<-5.2){fv.y=-5.2;fv.vy=0;fv.vx*=0.9;fv.vr*=0.8;}
+    if(test.timer>2.4)finishTest(false);
+    return;
+  }
+  /* drive */
+  var spd=(v.type==="tank"||v.type==="heavy"?1.85:2.3)*test.speed;
+  test.x+=spd*dt;test.rot+=spd*dt*7;
+  if(test.gapX!=null&&test.x>=test.gapX+0.05){startFall();return;}
+  var wx=Math.max(0.02,Math.min(7.98,test.x));
+  var analysis=analyze(members,v.w,wx);
+  test.analysis=analysis.singular?null:analysis;
+  /* vehicle sag follows deck displacement. Normalize deck direction first:
+     a deck member placed right-to-left would otherwise flip the car 180°. */
+  if(test.x>=0&&test.x<=8&&!analysis.singular){
+    var dm=analysis.deckMember;
+    if(dm){
+      var ax=Math.min(dm.x1,dm.x2),bx=Math.max(dm.x1,dm.x2);
+      var da=analysis.disp[key(ax,0)]||[0,0],db=analysis.disp[key(bx,0)]||[0,0];
+      var t=(test.x-ax)/(bx-ax);
+      test.vehY=Math.max(-0.45,da[1]*(1-t)+db[1]*t);
+      var ang=-Math.atan2(db[1]-da[1],bx-ax);
+      test.vehAngle=Math.max(-0.35,Math.min(0.35,ang));
+    }
+  }else{test.vehY=0;test.vehAngle=0;}
+  if(test.x>-0.25&&test.x<7.95){
+    if(analysis.singular){triggerCollapse(analysis);return;}
+    if(analysis.maxRatio>1||analysis.maxDisp>DISP_LIMIT){triggerCollapse(analysis);return;}
+  }
+  if(test.x>=9.35){
+    test.passed=v.w;test.phase="passed";test.timer=0;
+    updatePips();sfx.pass();
+    if(test.vi>=VEHICLES.length-1){
+      vehicleBanner("🎉 連 15 噸都撐住了！完美通關！");
+      spawnConfetti();
+    }else{
+      vehicleBanner("✅ "+v.name+" "+v.w+" 噸撐住了！下一台更重…");
+    }
+  }
+}
+function failureReason(){
+  var info=test.failInfo||{},v=VEHICLES[test.vi];
+  var tri=triangleCount(members),sup=supportedXs(members);
+  var maxGap=0;for(var i=1;i<sup.length;i++)maxGap=Math.max(maxGap,sup[i]-sup[i-1]);
+  if(info.type==="gap"){
+    return "🕳️ <b>橋面沒有連通兩岸，"+v.name+"開到缺口就掉進河裡了。</b>"+
+      "限時蓋橋的第一原則：先把橋面連通，再慢慢加結構。橋面通了，至少小車過得去。";
+  }
+  if(info.type==="mechanism"||info.type==="deform"){
+    return "💥 <b>橋在 "+v.name+"（"+v.w+" 噸）下變形過大而垮掉。</b>"+
+      "原因是結構裡有沒被三角形固定住的區塊，一受力就歪斜轉動（機構）。"+
+      "解法：每個四邊形都加斜桿變成三角形，並把桁架做高或做深增加剛度。";
+  }
+  var m=info.member,L=m?memberLen(m).toFixed(1):"";
+  if(info.type==="bending"){
+    return "💥 <b>橋面被 "+v.name+"（"+v.w+" 噸）壓彎斷裂。</b>橋面支撐間距約 "+(info.supportSpan||0).toFixed(0)+
+      " 公尺，車輪壓在中間產生的彎矩太大。解法：在橋面下方加斜撐或吊桿，縮短橋面彎曲的跨距。"+
+      (maxGap>=3?"（你的橋中央支撐特別稀疏！）":"");
+  }
+  if(info.type==="compression"){
+    return "💥 <b>一根 "+L+" 公尺長的桿件受壓屈曲斷裂</b>（壓力 "+Math.abs(info.force).toFixed(1)+
+      " 噸，超過極限 "+info.cap.toFixed(1)+" 噸）。細長壓桿會先彎折再斷——縮短它、用斜撐把它分段，或多加一根平行桿分擔。";
+  }
+  return "💥 <b>一根 "+L+" 公尺長的桿件被拉斷</b>（拉力 "+Math.abs(info.force).toFixed(1)+
+    " 噸，超過極限 "+info.cap.toFixed(1)+" 噸）。同一種材料下，解法是多加一根桿分擔力量，或改結構讓力量分散到更多桿件。"+
+    (tri<4?"你的橋三角形偏少，力量都集中在少數桿件上。":"");
+}
+function finishTest(successAll){
+  mode="result";
+  var p=players[curPlayer];
+  var result={weight:test.passed,cost:p.cost,members:members.length,
+    eff:efficiency(test.passed,p.cost),
+    failedAt:successAll?null:VEHICLES[test.vi].w,successAll:successAll};
+  p.result=result;
+  var stars=result.weight>=15?5:result.weight>=10?4:result.weight>=6?3:result.weight>=3?2:result.weight>=1?1:0;
+  $("res-who").textContent=PLAYER_FACES[curPlayer]+" "+p.name+" 的橋";
+  $("res-stars").textContent="★★★★★".slice(0,stars)+"☆☆☆☆☆".slice(0,5-stars);
+  $("res-stars").style.color="#f5a623";
+  $("res-weight").innerHTML=result.weight+"<small> 噸</small>";
+  $("res-sub").textContent=successAll?"🏆 全部車輛通關！這座橋無敵了！"
+    :result.weight===0?"連小車都撐不住…再接再厲！"
+    :"撐住了 "+result.weight+" 噸，倒在 "+result.failedAt+" 噸那一台";
+  var reason=$("res-reason");
+  if(successAll){
+    reason.className="reason good";
+    reason.innerHTML="🌉 <b>完美的結構！</b>三角形傳力、材料用在刀口上，連 15 噸超重運輸車都輕鬆通過。"+
+      "花費 "+fmt$(result.cost)+"，效率 "+result.eff.toFixed(2)+" 噸/$1000——同樣撐 15 噸，花越少排名越前面！";
+    sfx.fanfare();spawnConfetti();
+  }else{
+    reason.className="reason";
+    reason.innerHTML=failureReason();
+  }
+  $("res-cost").textContent=fmt$(result.cost);
+  $("res-eff").textContent=result.eff.toFixed(2);
+  $("res-members").textContent=result.members+" 根";
+  var done=players.filter(function(pl){return pl.result});
+  var sorted=done.slice().sort(rankCompare);
+  $("res-rank").textContent="第 "+(sorted.indexOf(p)+1)+" / "+done.length;
+  $("res-next").textContent=curPlayer+1<players.length
+    ?"➡️ 測試 "+players[curPlayer+1].name+" 的橋":"🏆 看最終排行榜";
+  $("result-back").classList.remove("hidden");
+}
+function rankCompare(a,b){
+  if(b.result.weight!==a.result.weight)return b.result.weight-a.result.weight;
+  return a.result.cost-b.result.cost;
+}
+
+/* ================= screens & flow ================= */
+function showScreen(id){
+  ["screen-setup","screen-handoff","screen-game","screen-final"].forEach(function(s){
+    $(s).classList.toggle("hidden",s!==id);
+  });
+  window.scrollTo(0,0);
+}
+function standingsHTML(){
+  return players.map(function(p,i){
+    var res;
+    if(p.result)res="撐住 "+p.result.weight+" 噸 · "+fmt$(p.result.cost)+" · 效率 "+p.result.eff.toFixed(2);
+    else if(p.bridge)res="已鎖定 · 花費 "+fmt$(p.cost);
+    else if(i===curPlayer&&gamePhase==="build")res="準備蓋橋…";
+    else res="等待中";
+    return '<div class="row"><span class="dot" style="background:'+PLAYER_COLORS[i]+'"></span>'+
+      esc(p.name)+'<span class="res">'+res+"</span></div>";
+  }).join("");
+}
+function showHandoff(note){
+  mode="handoff";
+  var p=players[curPlayer];
+  $("ho-avatar").style.background=PLAYER_COLORS[curPlayer];
+  $("ho-avatar").textContent=PLAYER_FACES[curPlayer];
+  $("ho-title").textContent="輪到 "+p.name+" 蓋橋！";
+  $("ho-sub").textContent=(note?note+" ":"")+
+    "把手機交給 "+p.name+"。限時 "+timeLimitMin+" 分鐘，同一種材料 $200/公尺、預算 "+fmt$(BUDGET)+
+    "，蓋一座又省錢又堅固的橋！時間到自動鎖定。";
+  $("ho-standings").innerHTML=standingsHTML();
+  $("ho-btn").textContent="🏗️ "+p.name+" 開始蓋橋（"+timeLimitMin+" 分鐘）";
+  $("ho-btn").onclick=function(){sfx.click();startBuild();};
+  showScreen("screen-handoff");
+}
+function showTestIntro(auto){
+  mode="handoff";gamePhase="test";
+  var last=players[players.length-1];
+  $("ho-avatar").style.background="#17324a";
+  $("ho-avatar").textContent="🚛";
+  $("ho-title").textContent="全部鎖定！開始考驗";
+  $("ho-sub").textContent=(auto?"⏰ 時間到，"+last.name+" 的橋已自動鎖定。":"🔒 "+last.name+" 的橋已鎖定。")+
+    "所有人的橋都蓋好了，現在依序播放每座橋的連環重車測試：小車 1 噸一路加重到超重運輸車 15 噸，撐最重者獲勝！";
+  $("ho-standings").innerHTML=standingsHTML();
+  $("ho-btn").textContent="🚛 開始連環重車測試";
+  $("ho-btn").onclick=function(){sfx.click();startTestForPlayer(0);};
+  showScreen("screen-handoff");
+  sfx.fanfare();
+}
+function startBuild(){
+  members=[];undoStack=[];selectedNode=null;previewOn=false;test=null;lockConfirm=false;
+  tool="add";syncToolUI();
+  $("btn-preview").textContent="🔍 受力預覽";
+  $("btn-test").textContent="🔒 完成蓋橋，鎖定！";
+  $("cur-dot").style.background=PLAYER_COLORS[curPlayer];
+  $("cur-name").textContent=PLAYER_FACES[curPlayer]+" "+players[curPlayer].name+" 蓋橋中";
+  mode="build";setTestUI(false);
+  showScreen("screen-game");
+  resizeCanvas();refreshBuild();updateHint(true);
+  buildDeadline=performance.now()+timeLimitMin*60000;
+  lastTickSec=-1;
+  updateTimer(true);
+  toast("⏱️ "+players[curPlayer].name+" 開始！限時 "+timeLimitMin+" 分鐘，先連通橋面，再加結構。");
+}
+function showFinal(){
+  mode="final";
+  var sorted=players.slice().sort(rankCompare);
+  var winner=sorted[0];
+  $("final-title").textContent="🏆 "+winner.name+" 獲勝！撐住 "+winner.result.weight+" 噸";
+  /* podium: 2nd, 1st, 3rd */
+  var order=[sorted[1],sorted[0],sorted[2]].filter(Boolean);
+  var heights={};heights[players.indexOf(sorted[0])]=92;
+  if(sorted[1])heights[players.indexOf(sorted[1])]=64;
+  if(sorted[2])heights[players.indexOf(sorted[2])]=46;
+  var blockColors={};blockColors[players.indexOf(sorted[0])]="#f5a623";
+  if(sorted[1])blockColors[players.indexOf(sorted[1])]="#9db8c9";
+  if(sorted[2])blockColors[players.indexOf(sorted[2])]="#c98a4b";
+  var medals={};medals[players.indexOf(sorted[0])]="🥇";
+  if(sorted[1])medals[players.indexOf(sorted[1])]="🥈";
+  if(sorted[2])medals[players.indexOf(sorted[2])]="🥉";
+  $("podium").innerHTML=order.map(function(p){
+    var i=players.indexOf(p);
+    return '<div class="col"><div class="face" style="background:'+PLAYER_COLORS[i]+'">'+PLAYER_FACES[i]+
+      '</div><div class="pname">'+medals[i]+" "+esc(p.name)+'</div><div class="pw">'+p.result.weight+' 噸</div>'+
+      '<div class="block" style="height:'+heights[i]+'px;background:'+blockColors[i]+'">'+
+      (sorted.indexOf(p)+1)+"</div></div>";
+  }).join("");
+  var note="";
+  if(sorted[1]&&sorted[1].result.weight===winner.result.weight)
+    note="與 "+sorted[1].name+" 同樣撐住 "+winner.result.weight+" 噸，靠花費較少（"+fmt$(winner.result.cost)+
+      " vs "+fmt$(sorted[1].result.cost)+"）獲勝——效率就是關鍵！";
+  else{
+    var bestEff=sorted.slice().sort(function(a,b){return b.result.eff-a.result.eff})[0];
+    if(bestEff!==winner&&bestEff.result.eff>0)
+      note="效率王是 "+bestEff.name+"（"+bestEff.result.eff.toFixed(2)+" 噸/$1000），用最少材料撐住 "+bestEff.result.weight+" 噸。";
+  }
+  $("final-note").textContent=note;
+  $("final-body").innerHTML=sorted.map(function(p,i){
+    var pi=players.indexOf(p);
+    return '<tr class="'+(i===0?"win":"")+'"><td>'+(i+1)+'</td><td><span class="dot" style="display:inline-block;width:16px;height:16px;vertical-align:-3px;background:'+
+      PLAYER_COLORS[pi]+'"></span> '+esc(p.name)+"</td><td><b>"+p.result.weight+" 噸</b>"+
+      '<div style="font-size:.76rem;color:#6d8aa3;font-weight:700">'+
+      (p.result.successAll?"全通關 🎉":"倒在 "+p.result.failedAt+" 噸")+"</div></td><td>"+
+      fmt$(p.result.cost)+"</td><td><b>"+p.result.eff.toFixed(2)+"</b></td></tr>";
+  }).join("");
+  showScreen("screen-final");
+  sfx.fanfare();
+}
+
+/* ================= build timer ================= */
+function fmtTime(sec){
+  sec=Math.max(0,Math.ceil(sec));
+  return Math.floor(sec/60)+":"+("0"+(sec%60)).slice(-2);
+}
+function updateTimer(force){
+  if(mode!=="build")return;
+  var remain=(buildDeadline-performance.now())/1000;
+  var chip=$("timer-chip");
+  $("timer-text").textContent=fmtTime(remain);
+  chip.classList.toggle("warn",remain<=30);
+  var sec=Math.ceil(remain);
+  if(sec!==lastTickSec){
+    lastTickSec=sec;
+    if(sec<=10&&sec>0)beep(sec<=3?1320:880,0.09,"square",0.06);
+    if(sec===30)toast("⏰ 剩 30 秒！先確認橋面有連通兩岸！",true);
+  }
+  if(remain<=0&&!force){
+    toast("⏰ 時間到！"+players[curPlayer].name+" 的橋自動鎖定。",true);
+    lockBridge(true);
+  }
+}
+
+/* ================= setup ================= */
+function buildSetup(){
+  var seg=$("count-seg");seg.innerHTML="";
+  [2,3,4,5].forEach(function(n){
+    var b=document.createElement("button");
+    b.textContent=n+" 人";b.className=n===playerCount?"on":"";
+    b.onclick=function(){playerCount=n;sfx.click();buildSetup();};
+    seg.appendChild(b);
+  });
+  var tseg=$("time-seg");tseg.innerHTML="";
+  [1,2,3,5].forEach(function(n){
+    var b=document.createElement("button");
+    b.textContent=n+" 分鐘";b.className=n===timeLimitMin?"on":"";
+    b.onclick=function(){timeLimitMin=n;sfx.click();buildSetup();};
+    tseg.appendChild(b);
+  });
+  var old=[];
+  document.querySelectorAll("#name-list input").forEach(function(inp){old.push(inp.value)});
+  var list=$("name-list");list.innerHTML="";
+  for(var i=0;i<playerCount;i++){
+    var row=document.createElement("div");row.className="name-row";
+    row.innerHTML='<span class="dot" style="background:'+PLAYER_COLORS[i]+'"></span>';
+    var inp=document.createElement("input");
+    inp.maxLength=10;inp.placeholder="玩家 "+(i+1)+" 的名字";
+    inp.value=old[i]||"";inp.setAttribute("aria-label","玩家 "+(i+1)+" 名字");
+    row.appendChild(inp);list.appendChild(row);
+  }
+  $("ladder").innerHTML=VEHICLES.map(function(v){
+    return '<div class="step"><div class="ico">'+v.ico+'</div><div class="w">'+v.w+'t</div><div class="n">'+v.name+"</div></div>";
+  }).join("");
+}
+$("start-btn").onclick=function(){
+  var inputs=document.querySelectorAll("#name-list input");
+  players=[];
+  inputs.forEach(function(inp,i){
+    players.push({name:inp.value.trim()||("玩家 "+(i+1)),bridge:null,cost:0,result:null});
+  });
+  curPlayer=0;gamePhase="build";sfx.click();showHandoff();
+};
+$("res-next").onclick=function(){
+  $("result-back").classList.add("hidden");sfx.click();
+  if(curPlayer+1<players.length)startTestForPlayer(curPlayer+1);else showFinal();
+};
+$("btn-again").onclick=function(){
+  players.forEach(function(p){p.bridge=null;p.cost=0;p.result=null});
+  curPlayer=0;gamePhase="build";sfx.click();showHandoff();
+};
+$("btn-reset").onclick=function(){mode="setup";sfx.click();showScreen("screen-setup");};
+
+/* ================= build controls ================= */
+function syncToolUI(){
+  $("tool-add").className="tool-btn"+(tool==="add"?" on":"");
+  $("tool-del").className="tool-btn"+(tool==="del"?" on":"");
+}
+$("tool-add").onclick=function(){tool="add";syncToolUI();sfx.click();};
+$("tool-del").onclick=function(){tool="del";selectedNode=null;syncToolUI();sfx.click();
+  toast("刪桿模式：點一根桿件把它移除。");};
+$("tool-undo").onclick=function(){
+  if(!undoStack.length){toast("沒有可以復原的動作了。",true);return;}
+  members=JSON.parse(undoStack.pop());selectedNode=null;sfx.remove();refreshBuild();
+};
+$("tool-clear").onclick=function(){
+  if(!members.length)return;
+  pushHistory();members=[];selectedNode=null;sfx.remove();refreshBuild();
+  toast("已清除全部桿件（可以按復原救回）。");
+};
+$("btn-example").onclick=exampleBridge;
+$("btn-preview").onclick=function(){
+  previewOn=!previewOn;
+  $("btn-preview").textContent=previewOn?"🔍 關閉預覽":"🔍 受力預覽";
+  $("legend").classList.toggle("hidden",!previewOn);
+  if(previewOn){
+    if(!members.length){toast("先蓋一些桿件，才能預覽受力。",true);previewOn=false;
+      $("btn-preview").textContent="🔍 受力預覽";$("legend").classList.add("hidden");return;}
+    var a=analyze(members,6,4);
+    if(a.singular||a.maxDisp>DISP_LIMIT)toast("⚠️ 結構變形過大：有區塊沒被三角形固定，一受力就歪斜。加斜桿組成三角形！",true);
+    else if(a.maxRatio>1)toast("🔴 6 噸卡車壓中央時已有桿件超載（最紅那根）。幫它加一根平行桿分擔，或加斜撐改傳力路徑。",true);
+    else toast("🟢 6 噸卡車壓中央時結構安全。顏色越紅的桿件越吃力；很綠又很長的桿，刪掉可以省錢。");
+  }
+  sfx.click();
+};
+$("btn-test").onclick=function(){
+  if(mode!=="build")return;
+  var cov=deckCoverage(members);
+  var deckOk=cov.every(function(v){return v===1});
+  if(!deckOk&&!lockConfirm){
+    lockConfirm=true;
+    $("btn-test").textContent="⚠️ 橋面還沒連通，確定鎖定？";
+    toast("橋面還沒連通兩岸！鎖定後車會掉進河裡。先補上紅色虛線缺口，或再按一次確定鎖定。",true);
+    sfx.error();
+    setTimeout(function(){
+      if(mode==="build"&&lockConfirm){lockConfirm=false;$("btn-test").textContent="🔒 完成蓋橋，鎖定！";}
+    },4000);
+    return;
+  }
+  lockConfirm=false;
+  lockBridge(false);
+};
+$("btn-stop").onclick=function(){sfx.click();skipTest();};
+$("btn-speed").onclick=function(){
+  if(!test)return;
+  test.speed=test.speed===1?2:1;
+  $("btn-speed").textContent=test.speed===1?"⏩ 2 倍速":"⏩ 1 倍速";
+  sfx.click();
+};
+
+/* ================= pointer building ================= */
+function canvasPos(e){
+  var r=canvas.getBoundingClientRect();
+  return{x:e.clientX-r.left,y:e.clientY-r.top};
+}
+function pointSegDist(p,a,b){
+  var dx=b.x-a.x,dy=b.y-a.y,L2=dx*dx+dy*dy;
+  var t=L2?Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/L2)):0;
+  return Math.hypot(p.x-(a.x+t*dx),p.y-(a.y+t*dy));
+}
+canvas.addEventListener("pointerdown",function(e){
+  if(mode!=="build")return;
+  e.preventDefault();
+  var pos=canvasPos(e),wp=toWorld(pos.x,pos.y);
+  if(tool==="del"){
+    var best=null,bd=0.36;
+    members.forEach(function(m){
+      var d=pointSegDist(wp,{x:m.x1,y:m.y1},{x:m.x2,y:m.y2});
+      if(d<bd){bd=d;best=m;}
+    });
+    if(best){
+      pushHistory();
+      members=members.filter(function(m){return m!==best});
+      sfx.remove();refreshBuild();
+      toast("已移除一根桿件，退回 "+fmt$(memberCost(best))+"。");
+    }
+    return;
+  }
+  var node=nearestNode(wp,0.58);
+  if(node){
+    if(selectedNode&&(node.x!==selectedNode.x||node.y!==selectedNode.y)){
+      tryAddMember(selectedNode,node);
+      selectedNode=null;dragStart=null;hoverPt=null;
+    }else{
+      selectedNode=node;dragStart=node;hoverPt=wp;sfx.click();
+    }
+  }else{
+    selectedNode=null;dragStart=null;hoverPt=null;
+  }
+});
+canvas.addEventListener("pointermove",function(e){
+  if(mode!=="build"||!selectedNode)return;
+  var pos=canvasPos(e);hoverPt=toWorld(pos.x,pos.y);
+});
+canvas.addEventListener("pointerup",function(e){
+  if(mode!=="build")return;
+  if(dragStart&&selectedNode){
+    var pos=canvasPos(e),wp=toWorld(pos.x,pos.y);
+    var node=nearestNode(wp,0.58);
+    if(node&&(node.x!==selectedNode.x||node.y!==selectedNode.y)){
+      tryAddMember(selectedNode,node);
+      selectedNode=null;hoverPt=null;
+    }
+  }
+  dragStart=null;
+});
+canvas.addEventListener("pointercancel",function(){dragStart=null;hoverPt=null;});
+
+/* ================= render loop ================= */
+var lastT=performance.now();
+function frame(now){
+  requestAnimationFrame(frame);
+  var dt=Math.min(0.05,(now-lastT)/1000);lastT=now;
+  var t=now/1000;
+  if(mode==="setup"||mode==="handoff"||mode==="final")return;
+  if(view.w===0)resizeCanvas();
+  if(mode==="build"){updateTimer(false);if(mode!=="build")return;}
+  if(mode==="test"||mode==="collapse")stepTest(dt);
+  stepParticles(dt);
+  drawScene(t);
+  var analysis=null;
+  if(mode==="build"&&previewOn&&members.length){
+    var a=analyze(members,6,4);
+    if(!a.singular)analysis=a;
+  }else if((mode==="test")&&test){
+    analysis=test.analysis;
+  }
+  if(mode==="collapse"&&test&&test.collapse){
+    drawCollapse(t);
+  }else{
+    /* non-deck first, deck on top */
+    members.filter(function(m){return !isDeck(m)}).forEach(function(m){drawMember(m,analysis,t)});
+    members.filter(isDeck).forEach(function(m){drawMember(m,analysis,t)});
+    if(mode==="build")drawGridAndNodes(t);
+    if(mode==="build"&&previewOn){
+      drawVehicle(VEHICLES[2],4,analysis&&analysis.disp?(analysis.disp["4,0"]||[0,0])[1]:0,0,2,0.92);
+      ctx.fillStyle="rgba(23,50,74,.88)";
+      roundRect(X(4)-62,Y(1.55),124,24,8);ctx.fill();
+      ctx.fillStyle="#fff";ctx.font="900 12.5px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+      ctx.fillText("預覽：6 噸卡車壓中央",X(4),Y(1.55)+16);
+    }
+    if(mode==="test"&&test){
+      if(test.phase==="fall"&&test.fall){
+        var fv=test.fall;
+        drawVehicle(VEHICLES[test.vi],fv.x,fv.y,fv.rot,fv.x*3,fv.y<-4.95?0.55:1);
+      }else{
+        drawVehicle(VEHICLES[test.vi],test.x,test.vehY,test.vehAngle,test.rot,1);
+      }
+      /* worst member force label */
+      if(analysis&&analysis.worst>=0&&analysis.maxRatio>0.5&&test.phase==="drive"&&test.x>0&&test.x<8){
+        var m=members[analysis.worst],f=analysis.forces[analysis.worst];
+        var mx=X((m.x1+m.x2)/2),my=Y((m.y1+m.y2)/2)-16;
+        var label=(f>=0?"拉力 ":"壓力 ")+Math.abs(f).toFixed(1)+"t";
+        ctx.font="900 12px 'Noto Sans TC',sans-serif";
+        var tw=ctx.measureText(label).width+16;
+        ctx.fillStyle=analysis.maxRatio>0.85?"rgba(176,58,46,.92)":"rgba(23,50,74,.88)";
+        roundRect(mx-tw/2,my-12,tw,22,8);ctx.fill();
+        ctx.fillStyle="#fff";ctx.textAlign="center";ctx.fillText(label,mx,my+3);
+      }
+    }
+  }
+  drawParticles();
+}
+buildSetup();
+resizeCanvas();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
