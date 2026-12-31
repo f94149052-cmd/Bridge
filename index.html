@@ -323,8 +323,7 @@
             <button class="tool-btn" id="tool-clear"><span class="ico">🧹</span>清除</button>
           </div>
           <div class="row-btns" style="margin-top:9px">
-            <button class="sub-btn" id="btn-example">🌉 範例橋</button>
-            <button class="sub-btn" id="btn-preview">🔍 受力預覽</button>
+                        <button class="sub-btn" id="btn-preview">🔍 受力預覽</button>
           </div>
         </div>
 
@@ -670,7 +669,7 @@ function updateHint(forceTip){
   var box=$("hint-box"),cov=deckCoverage(members);
   var deckOk=cov.every(function(v){return v===1});
   if(members.length===0){
-    box.innerHTML="<b>從橋面開始：</b>先沿著中間那一排格點，從左岸（紅色支座）連到右岸，再往上蓋高桁架、或往下做深桁架／拱橋。或按「範例橋」看基本設計。";
+    box.innerHTML="<b>從橋面開始：</b>先沿著中間那一排格點，從左岸（紅色支座）連到右岸，再往上蓋高桁架、或往下做深桁架／拱橋。";
   }else if(!deckOk){
     box.innerHTML="<b>橋面還沒通：</b>紅色虛線標出缺口，車開到那裡會掉進河裡。先把橋面補完整，時間到鎖定時可不會等你！";
   }else if(triangleCount(members)<4){
@@ -1643,7 +1642,6 @@ $("tool-clear").onclick=function(){
   pushHistory();members=[];selectedNode=null;sfx.remove();refreshBuild();
   toast("已清除全部桿件（可以按復原救回）。");
 };
-$("btn-example").onclick=exampleBridge;
 $("btn-preview").onclick=function(){
   previewOn=!previewOn;
   $("btn-preview").textContent=previewOn?"🔍 關閉預覽":"🔍 受力預覽";
