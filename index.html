@@ -1989,6 +1989,10 @@ function lockBridgeOnline(auto){
   net.finishedIds=net.finishedIds||[];
   if(net.finishedIds.indexOf(net.myId)<0)net.finishedIds.push(net.myId);
   netSendHost({t:"submit",bridge:p.bridge,cost:p.cost});
+  if(net.role!=="host"){var _rs=setInterval(function(){
+    if(net.phase==="test"){clearInterval(_rs);return;}
+    netSendHost({t:"submit",bridge:p.bridge,cost:p.cost});
+  },3000);}
   mode="handoff";net.phase="waiting";
   showOnlineWaiting(auto);
 }
@@ -1998,9 +2002,18 @@ function showOnlineWaiting(auto){
   $("ho-title").textContent="你的橋已鎖定！";
   $("ho-sub").textContent=(auto?"⏰ 時間到，自動鎖定。":"")+
     "等待其他玩家完成…全部鎖定後，大家一起觀看重車測試。";
-  $("ho-btn").textContent="⏳ 等待其他玩家…";
-  $("ho-btn").disabled=true;
-  $("ho-btn").onclick=null;
+  if(net.role==="host"){
+    $("ho-btn").textContent="▶️ 全員到齊就開始測試（未鎖定者以空橋計）";
+    $("ho-btn").disabled=false;
+    $("ho-btn").onclick=function(){
+      net.roster.forEach(function(r){if(!net.submitted[r.id])net.submitted[r.id]={bridge:[],cost:0};});
+      netCheckAllSubmitted();
+    };
+  }else{
+    $("ho-btn").textContent="⏳ 等待其他玩家…";
+    $("ho-btn").disabled=true;
+    $("ho-btn").onclick=null;
+  }
   netUpdateWaiting();
   showScreen("screen-handoff");
 }
